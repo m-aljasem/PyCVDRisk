@@ -272,7 +272,7 @@
    "group": "primary",
    "outcome": "10-year major coronary event category (men and women 20-75) and ischaemic stroke/TIA risk (35-65)",
    "paperUrl": "https://doi.org/10.1111/j.1365-2362.2007.01888.x",
-   "verification": "Tables 2-4 and 6-7 checked against the PDF (50/50 point bands, 95/95 risk-table rows, 39/39 stroke risks); 1 printed overlap documented.",
+   "verification": "Tables 2-4 and 6-7 checked against the paper (50/50 point bands, 95/95 risk-table rows, 39/39 stroke risks); 1 printed overlap documented.",
    "evidence": "C",
    "example": "from cvd_risk import procam\n\nprocam(age=50, sex=\"male\", ldl_chol=4.4, hdl_chol=1.0, triglycerides=2.0, sbp=140,\n       smoker=1, diabetes=0, family_history=0)",
    "result": "42"

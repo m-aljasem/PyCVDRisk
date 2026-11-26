@@ -81,7 +81,8 @@ export default function About() {
             <p>
               Each score has a verification report describing the sources used, what was compared, the agreement
               reached and every discrepancy found, including errors in the original publications. The reports are
-              part of the repository and can be reproduced.
+              part of the repository and can be reproduced. The papers themselves are not redistributed: each score
+              lists the documents it was checked against, with a link to the publisher.
             </p>
             <a href={`${REPO_FILE}/reference/README.md`} className="inline-block mt-4 text-primary-600 hover:text-primary-800 font-medium">
               Read the verification reports &rarr;

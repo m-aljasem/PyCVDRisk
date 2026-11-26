@@ -83,7 +83,7 @@ M = [
     ("procam", "PROCAM", "PROCAM scores (2007)", "2007", "Germany", "germany", "primary",
      "10-year major coronary event category (men and women 20-75) and ischaemic stroke/TIA risk (35-65)",
      DOI + "10.1111/j.1365-2362.2007.01888.x",
-     "Tables 2-4 and 6-7 checked against the PDF (50/50 point bands, 95/95 risk-table rows, 39/39 stroke risks); 1 printed overlap documented.", "C",
+     "Tables 2-4 and 6-7 checked against the paper (50/50 point bands, 95/95 risk-table rows, 39/39 stroke risks); 1 printed overlap documented.", "C",
      'procam(age=50, sex="male", ldl_chol=4.4, hdl_chol=1.0, triglycerides=2.0, sbp=140,\n       smoker=1, diabetes=0, family_history=0)'),
     ("regicor", "REGICOR", "Framingham recalibrated to Girona (REGICOR)", "2003", "Spain", "spain_flag", "primary",
      "10-year coronary events, ages 35-74", DOI + "10.1016/s0300-8932(03)76861-4",

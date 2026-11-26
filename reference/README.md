@@ -84,9 +84,9 @@ Japanese scores vs the R package Jcvrisk: `python reference/jcvrisk/make_patient
      Singapore, Malaysian, Gulf RACE, Dundee, Cambridge, EPIC-Norfolk, Heinz Nixdorf, Rotterdam,
      INTERHEART, D:A:D, RISC, New Zealand. Europe PMC lists none as open access.
    - **GRACE 2.0: done** from the developers' calculator code (`grace2/REPORT.md`).
-9. **Redistribution of `reference/*/source/`.** These folders hold copies of papers, supplements,
-   charts and third-party code, e.g. `who_ish/source/whoishRisk/` (GPL-3). Check that you may
-   publish them, or drop them from the public repository and keep only checksums and URLs.
+9. **Redistribution of `reference/*/source/`: done.** The papers and their PDF or Word supplements are not
+   in the repository; each `source/SOURCES.md` lists them with their DOI or archived URL and SHA-256. Calculator
+   code and pages, and third-party code such as `who_ish/source/whoishRisk/` (GPL-3), are kept.
 10. **GRACE: done.** In Granger 2003 Figure 4, both worked examples score a
     value on a band's printed lower edge in the band below (SBP 100: 53, not 43; creatinine 0.4: 1,
     not 4), and example 1's terms add to 195, not 196. The package follows the printed table, and the
