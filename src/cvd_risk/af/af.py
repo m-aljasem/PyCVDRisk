@@ -1,4 +1,4 @@
-"""Atrial fibrillation point scores: CHADS2 and CHA2DS2-VASc (stroke), HAS-BLED (major bleeding).
+"""Atrial fibrillation point scores: CHADS2 and CHA2DS2-VASc (stroke), HAS-BLED and ATRIA (major bleeding).
 
 Inputs are 0/1 flags (plus age in years); a row with an invalid flag or age is NaN.
 """
@@ -15,6 +15,7 @@ SOURCE = {
     "cha2ds2_va": "Van Gelder IC et al. 2024 ESC Guidelines for the management of atrial fibrillation. "
                   "Eur Heart J 2024;45:3314-414, doi:10.1093/eurheartj/ehae176 (CHA2DS2-VASc without the sex category)",
     "has_bled": "Pisters R et al. Chest 2010;138:1093-100, Table 2 and Methods",
+    "atria_bleeding": "Fang MC et al. J Am Coll Cardiol 2011;58:395-401, Table 3 and Methods",
 }
 
 
@@ -56,3 +57,12 @@ def has_bled(age, hypertension, abnormal_renal, abnormal_liver, stroke, bleeding
     return (as_bool(hypertension) + as_bool(abnormal_renal) + as_bool(abnormal_liver) + as_bool(stroke)
             + as_bool(bleeding) + as_bool(labile_inr) + np.where(np.isnan(a), np.nan, a > 65)
             + as_bool(drugs) + as_bool(alcohol))
+
+
+def atria_bleeding(age, anemia, severe_renal, prior_hemorrhage, hypertension) -> np.ndarray:
+    """ATRIA bleeding score, 0-10 (Fang 2011, Table 3): anaemia 3 (haemoglobin < 13 g/dL in men, < 12 g/dL
+    in women), severe renal disease 3 (eGFR < 30 mL/min or dialysis-dependent), age >= 75 years 2, any prior
+    haemorrhage diagnosis 1, diagnosed hypertension 1."""
+    a = _age(age)
+    return (3 * as_bool(anemia) + 3 * as_bool(severe_renal) + np.where(np.isnan(a), np.nan, 2.0 * (a >= 75))
+            + as_bool(prior_hemorrhage) + as_bool(hypertension))
