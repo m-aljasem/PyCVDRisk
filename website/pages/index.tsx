@@ -3,19 +3,18 @@ import Link from 'next/link'
 import Navigation from '@/components/Navigation'
 import Seo from '@/components/Seo'
 import { SyntaxHighlightedCode } from '@/components/Code'
-import { models, groups, photoFor, evidenceLabel, referenceVerified, packageVersion } from '@/lib/models'
+import { models, groups, photoFor, evidenceLabel, referenceVerified, packageVersion, counts } from '@/lib/models'
 import Footer from '@/components/Footer'
+import EvidenceBadges from '@/components/EvidenceBadges'
 import InstallButton from '@/components/InstallButton'
 import { PAPER_URL, INSTALL, REPO, SITE_URL, SITE_NAME, AUTHOR } from '@/lib/site'
 
-const verified = models.filter(m => referenceVerified(m.evidence)).length
-const years = models.flatMap(m => m.year.match(/\d{4}/g)!.map(Number))
 
 const stats = [
-  [models.length, 'published risk equations'],
-  [verified, 'verified against an independent implementation'],
-  [models.length - verified, 'checked line by line against the paper'],
-  [`${Math.min(...years)}-${Math.max(...years)}`, 'span of the source publications'],
+  [counts.scores, 'published risk scores'],
+  [counts.models, 'models within them'],
+  [counts.strongest, "scores verified against the developers' software, or an independent package and the developers' material, in whole"],
+  [counts.executable_comparisons + counts.fixed_comparisons, `comparisons with references (${counts.executable_comparisons} executable, ${counts.fixed_comparisons} fixed)`],
 ]
 
 const steps = [
@@ -88,9 +87,9 @@ export default function Home() {
                 Cardiovascular risk scores from across the world, implemented in Python with scientific accuracy
               </h1>
               <p className="text-lg md:text-xl mb-8 text-blue-100 max-w-2xl">
-                Fast, vectorised implementations of {models.length} published risk equations from the Americas, Europe,
-                the Middle East and the Asia-Pacific region, each reproduced from its original publication and checked
-                against an independent reference.
+                Fast, vectorised implementations of {models.length} published risk scores from the Americas, Europe,
+                the Middle East and the Asia-Pacific region, each reproduced from its original publication and compared
+                with every reference available.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
                 <InstallButton />
@@ -148,9 +147,10 @@ export default function Home() {
             ))}
           </ol>
           <p className="mt-8 text-sm text-gray-600">
-            On each score below, <span className="font-semibold text-emerald-700">Reference-verified</span> means stage 3
-            was passed; <span className="font-semibold text-amber-700">Paper-checked</span> means no independent
-            implementation exists and the score rests on stages 1 and 2.
+            On each score below, <span className="font-semibold text-emerald-700">Reference-verified</span> means the developers&apos;
+            own code or calculator agrees for the whole score, or an independent package and the developers&apos; charts,
+            tables or rules both agree; <span className="font-semibold text-amber-700">Paper-checked</span> means the
+            score rests on the developers&apos; published material alone, or on a reference that covers part of it.
           </p>
         </div>
       </section>
@@ -184,6 +184,7 @@ export default function Home() {
                             <img
                               src={`/images/regions/${photo.file}`}
                               alt={photo.caption}
+                              title={`${photo.caption}. ${photo.artist}, ${photo.license}`}
                               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                               loading="lazy"
                             />
@@ -192,17 +193,17 @@ export default function Home() {
                               {m.region}
                             </span>
                             <span
-                              title={evidenceLabel(m.evidence)}
+                              title={evidenceLabel(m)}
                               className={`absolute top-2 right-2 text-xs font-semibold px-2 py-0.5 rounded-full ${
-                                referenceVerified(m.evidence) ? 'bg-emerald-500 text-white' : 'bg-amber-400 text-gray-900'
+                                referenceVerified(m) ? 'bg-emerald-700 text-white' : 'bg-amber-400 text-gray-900'
                               }`}
                             >
-                              {referenceVerified(m.evidence) ? 'Reference-verified' : 'Paper-checked'}
+                              {referenceVerified(m) ? 'Reference-verified' : 'Paper-checked'}
                             </span>
                           </div>
                           <div className="p-5 flex-1 flex flex-col">
                             <h4 className="text-lg font-bold">{m.name}</h4>
-                            <p className="text-xs text-gray-500 mb-2">{m.year}</p>
+                            <p className="text-xs text-gray-500 mb-2 flex items-center justify-between">{m.year} <EvidenceBadges evidence={m.evidence} /></p>
                             <p className="text-sm text-gray-700 line-clamp-3">{m.outcome}</p>
                           </div>
                         </Link>

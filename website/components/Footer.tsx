@@ -10,7 +10,7 @@ export default function Footer() {
             <h3 className="text-lg font-semibold text-white mb-3">PyCVDRisk</h3>
             <p className="max-w-md">
               Cardiovascular risk equations from across the world, implemented in Python from their original
-              publications and verified against independent references.
+              publications and compared with every reference available.
             </p>
           </div>
           <div>

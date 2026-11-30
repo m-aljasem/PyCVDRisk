@@ -16,9 +16,27 @@
    "group": "primary",
    "outcome": "10-year fatal and non-fatal CVD, ages 40-69, four ESC risk regions",
    "paperUrl": "https://doi.org/10.1093/eurheartj/ehab309",
-   "verification": "1,532/1,536 cells of the ESC 2021 charts within printed precision; R RiskScorescvd; the paper's worked example.",
-   "evidence": "A, B, C",
+   "verification": "ESC 2021 guideline charts: 1,532/1,536 chart cells within printed precision (1,529 exact); RiskScorescvd 0.3.1: 20,000 patients, max rel diff 5.56e-14; worked example: worked example reproduced; medikquantis (commit fde7c2d): with diabetes set to 0, 20,000 patients equal at its 0.1% rounding.",
+   "evidence": "B, C",
+   "strongest": true,
    "example": "from cvd_risk import score2\n\nscore2(age=[50, 62], sex=[\"male\", \"female\"], smoker=[1, 0], sbp=[140, 130],\n       total_chol=[5.5, 6.1], hdl_chol=[1.3, 1.6], diabetes=0, region=\"low\")",
+   "inputs": [
+    "age",
+    "sex",
+    "smoker",
+    "sbp",
+    "total_chol",
+    "hdl_chol",
+    "diabetes",
+    "region"
+   ],
+   "discrepancies": [
+    {
+     "class": "reference",
+     "finding": "Leaves out diabetes and its interaction with age.",
+     "resolution": "Counted for people without diabetes only; agreement shown with diabetes set to 0."
+    }
+   ],
    "result": "[0.0591, 0.0379]"
   },
   {
@@ -32,9 +50,27 @@
    "group": "primary",
    "outcome": "10-year fatal and non-fatal CVD, ages 70-89, adjusted for competing risk",
    "paperUrl": "https://doi.org/10.1093/eurheartj/ehab312",
-   "verification": "1,024/1,024 cells of the ESC 2021 charts within printed precision; R RiskScorescvd.",
-   "evidence": "A, B",
+   "verification": "ESC 2021 guideline charts: 1,024/1,024 chart cells within printed precision (852 exact); RiskScorescvd 0.3.1: 20,000 patients, max rel diff 4.15e-15.",
+   "evidence": "B, C",
+   "strongest": true,
    "example": "from cvd_risk import score2_op\n\nscore2_op(age=75, sex=\"female\", smoker=0, sbp=150, total_chol=5.8,\n          hdl_chol=1.5, diabetes=0, region=\"moderate\")",
+   "inputs": [
+    "age",
+    "sex",
+    "smoker",
+    "sbp",
+    "total_chol",
+    "hdl_chol",
+    "diabetes",
+    "region"
+   ],
+   "discrepancies": [
+    {
+     "class": "reference",
+     "finding": "Leaves out diabetes, does not subtract the mean linear predictor, and uses three coefficients for men that differ from the publication (total cholesterol 0.0851, HDL -0.3380, age x total cholesterol -0.0073).",
+     "resolution": "Not counted as agreeing; agreement shown with the three changes substituted."
+    }
+   ],
    "result": "0.136"
   },
   {
@@ -48,9 +84,30 @@
    "group": "conditions",
    "outcome": "10-year CVD risk in type 2 diabetes, ages 40-69",
    "paperUrl": "https://doi.org/10.1093/eurheartj/ehad260",
-   "verification": "Official U-Prevent calculator (21/22 displayed values); R RiskScorescvd; 7/8 printed worked examples (1 misprint).",
+   "verification": "official calculator (U-Prevent): 21/22 displayed values (1 at a rounding edge; 10 patients rejected by the form); RiskScorescvd 0.3.1: 20,000 patients, max rel diff 1.14e-13; worked examples: 7/8 printed values (1 misprint).",
    "evidence": "A, B, C",
+   "strongest": true,
    "example": "from cvd_risk import score2_diabetes\n\nscore2_diabetes(age=60, sex=\"male\", smoker=0, sbp=140, total_chol=5.5, hdl_chol=1.2,\n                diabetes=1, age_at_diabetes_diagnosis=52, hba1c=58, egfr=80, region=\"moderate\")",
+   "inputs": [
+    "age",
+    "sex",
+    "smoker",
+    "sbp",
+    "total_chol",
+    "hdl_chol",
+    "diabetes",
+    "age_at_diabetes_diagnosis",
+    "hba1c",
+    "egfr",
+    "region"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "One of eight worked-example risks is printed 7.9%; the model and RiskScorescvd give 7.6%.",
+     "resolution": "Reported."
+    }
+   ],
    "result": "0.1385"
   },
   {
@@ -64,9 +121,41 @@
    "group": "conditions",
    "outcome": "10-year CVD risk with eGFR (and optionally albuminuria) add-ons",
    "paperUrl": "https://doi.org/10.1093/eurjpc/zwac176",
-   "verification": "Developers' CKD-PC online calculator (71 patients x 4 regions); the supplement's worked example; R RiskScorescvd.",
-   "evidence": "A, C, B",
+   "verification": "developers' online calculator (CKD-PC): 763/852 values at 0.1%; the calculator drops the SCORE2-OP eGFR >= 90 term (64 values); supplement worked example: add-on steps reproduced from the stated base (stated base not reproducible); RiskScorescvd 0.3.1: 53,589 values of 20,000 patients, max rel diff 8.2e-14; the 6,411 aged 70 or more with a positive dipstick left out.",
+   "evidence": "A (partial), B (partial), C",
+   "strongest": false,
    "example": "from cvd_risk import score2_ckd\n\nscore2_ckd(age=60, sex=\"male\", smoker=0, sbp=140, total_chol=5.5, hdl_chol=1.3,\n           diabetes=0, egfr=45, region=\"moderate\", acr=30, addon=\"acr\")",
+   "inputs": [
+    "age",
+    "sex",
+    "smoker",
+    "sbp",
+    "total_chol",
+    "hdl_chol",
+    "diabetes",
+    "egfr",
+    "region",
+    "acr=None",
+    "dipstick=None",
+    "addon='egfr'"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "(1) The stated SCORE2 risk of 1.96% cannot be reproduced from the stated inputs in any region (2.48% in the low-risk region). (2) The example's expected-ACR line subtracts the eGFR below 60 term (-0.4057), which the equation adds.",
+     "resolution": "The equation followed."
+    },
+    {
+     "class": "reference",
+     "finding": "Applies the SCORE2 dipstick coefficients to SCORE2-OP, which has its own.",
+     "resolution": "Reported; the comparison substitutes the package's values to show this is the only difference."
+    },
+    {
+     "class": "reference",
+     "finding": "Omits the SCORE2-OP eGFR of 90 or more segment and its age interaction, which the supplement's equation includes.",
+     "resolution": "The published equation followed; which version the developers intend is open."
+    }
+   ],
    "result": "0.141"
   },
   {
@@ -80,9 +169,21 @@
    "group": "primary",
    "outcome": "10-year fatal and non-fatal CVD, ages 40-69, four Asia-Pacific risk regions",
    "paperUrl": "https://doi.org/10.1093/eurheartj/ehae609",
-   "verification": "1,535/1,536 cells of the developers' charts (1 print slip); R RiskScorescvd.",
-   "evidence": "A, B",
+   "verification": "developers' charts: 1,535/1,536 chart cells exact (1 print slip); RiskScorescvd 0.3.1: 20,000 patients, max rel diff 4.38e-14.",
+   "evidence": "B, C",
+   "strongest": true,
    "example": "from cvd_risk import score2_asia_pacific\n\nscore2_asia_pacific(age=55, sex=\"male\", smoker=1, sbp=140, total_chol=5.5,\n                    hdl_chol=1.2, diabetes=0, region=\"high\")",
+   "inputs": [
+    "age",
+    "sex",
+    "smoker",
+    "sbp",
+    "total_chol",
+    "hdl_chol",
+    "diabetes",
+    "region"
+   ],
+   "discrepancies": [],
    "result": "0.2102"
   },
   {
@@ -96,9 +197,35 @@
    "group": "primary",
    "outcome": "10-year fatal CVD, total-cholesterol model, high- and low-risk regions",
    "paperUrl": "https://doi.org/10.1016/S0195-668X(03)00114-3",
-   "verification": "All 800 cells of the official charts (798 within printed precision; 2 chart anomalies documented).",
-   "evidence": "A",
+   "verification": "official risk charts: 798/800 chart cells within printed precision (2 chart anomalies); printed Appendix A: 22/22 values.",
+   "evidence": "C",
+   "strongest": false,
    "example": "from cvd_risk import score\n\nscore(age=60, sex=\"male\", total_chol=6.0, sbp=150, smoker=1, region=\"high\")",
+   "inputs": [
+    "age",
+    "sex",
+    "total_chol",
+    "sbp",
+    "smoker",
+    "region"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "Two cells lie outside the range any admissible coefficient gives; one (printed 16) is probably a typing error for 18 or 19.",
+     "resolution": "Reported."
+    },
+    {
+     "class": "reference",
+     "finding": "Returns a missing value for every input, and always adds the smoking coefficient.",
+     "resolution": "Not used as a reference."
+    },
+    {
+     "class": "ours",
+     "finding": "Used coefficients that appear nowhere in the paper.",
+     "resolution": "Re-implemented from the paper in version 2."
+    }
+   ],
    "result": "0.1475"
   },
   {
@@ -112,9 +239,31 @@
    "group": "primary",
    "outcome": "10-year CVD risk recalibrated to each country and calendar year",
    "paperUrl": "https://doi.org/10.1016/S2213-8587(15)00081-9",
-   "verification": "Verified against the authors' R package 1.0.2.",
+   "verification": "developers' R package 1.0.2: 30,000 patients x 3 versions, max rel diff 1.8e-12.",
    "evidence": "A",
+   "strongest": true,
    "example": "from cvd_risk import globorisk\n\ngloborisk(age=55, sex=\"male\", sbp=140, smoker=1, country=\"MEX\", year=2020,\n          total_chol=5.5, diabetes=0)",
+   "inputs": [
+    "age",
+    "sex",
+    "sbp",
+    "smoker",
+    "country",
+    "year",
+    "total_chol=None",
+    "diabetes=None",
+    "bmi=None",
+    "version='lab'",
+    "horizon=10",
+    "lac=False"
+   ],
+   "discrepancies": [
+    {
+     "class": "reference",
+     "finding": "Returns values for ages above 80 when the horizon is short, although it warns that they will be missing.",
+     "resolution": "Missing from age 81, as documented."
+    }
+   ],
    "result": "0.1292"
   },
   {
@@ -128,9 +277,31 @@
    "group": "primary",
    "outcome": "10-year fatal and non-fatal CVD, laboratory and non-laboratory versions",
    "paperUrl": "https://doi.org/10.1016/S2214-109X(19)30318-3",
-   "verification": "Every cell of the 42 official WHO charts and R WHORiskCalculator.",
-   "evidence": "A, B",
+   "verification": "42 official charts: 44,100/44,100 chart cells exact; WHORiskCalculator 1.1.0: 30,000 patients, max rel diff 7.0e-14.",
+   "evidence": "B, C",
+   "strongest": false,
    "example": "from cvd_risk import who2019\n\nwho2019(age=55, sex=\"female\", sbp=145, smoker=0, total_chol=6.0, diabetes=1,\n        country=\"EGY\")",
+   "inputs": [
+    "age",
+    "sex",
+    "sbp",
+    "smoker",
+    "total_chol=None",
+    "diabetes=None",
+    "bmi=None",
+    "region=None",
+    "country=None",
+    "version='lab'",
+    "recalibration='region'",
+    "year=2017"
+   ],
+   "discrepancies": [
+    {
+     "class": "ours",
+     "finding": "Validated WHO 2019 against whoishRisk, an implementation of the different 2007 WHO/ISH model.",
+     "resolution": "Compared with WHORiskCalculator in version 2."
+    }
+   ],
    "result": "0.1741"
   },
   {
@@ -144,9 +315,51 @@
    "group": "primary",
    "outcome": "10- and 30-year total CVD, ASCVD, heart failure, CHD and stroke; base, UACR, HbA1c, SDI and full models",
    "paperUrl": "https://doi.org/10.1161/CIRCULATIONAHA.123.067626",
-   "verification": "Official AHA online calculator (189/189 displayed risks, 34 patients); the authors' worked examples; R preventr.",
-   "evidence": "A, C, B",
+   "verification": "AHA online calculator: 189/189 displayed risks (34 patients); developers' worked examples: 100/100 printed values; preventr 0.12.2: 5,000 patients x 10 equations, max rel diff 6.3e-13 (preventr NA for ages 79.01-79.99); PREVENT calculator (Interconnected Systems, commit 583178e): 6 outputs for 5,000 patients, max rel diff 1.4e-13.",
+   "evidence": "A (partial), B, C",
+   "strongest": true,
    "example": "from cvd_risk import prevent\n\nprevent(age=50, sex=\"female\", sbp=160, bp_treated=1, total_chol=5.2, hdl_chol=1.4,\n        statin=0, diabetes=1, smoker=0, egfr=90, bmi=35, years=10, outcome=\"total_cvd\")",
+   "inputs": [
+    "age",
+    "sex",
+    "sbp",
+    "bp_treated",
+    "total_chol",
+    "hdl_chol",
+    "statin",
+    "diabetes",
+    "smoker",
+    "egfr",
+    "bmi",
+    "uacr=None",
+    "hba1c=None",
+    "sdi=None",
+    "model='base'",
+    "years=10",
+    "outcome='total_cvd'"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "The labels of the two glycated haemoglobin coefficients are exchanged; corrected by the developers in 2026.",
+     "resolution": "Corrected coefficients used."
+    },
+    {
+     "class": "publication",
+     "finding": "HDL cholesterol is labelled per 1 mmol/L, but the term is (HDL - 1.3)/0.3.",
+     "resolution": "0.3 used."
+    },
+    {
+     "class": "reference",
+     "finding": "Returns missing for ages 79.01 to 79.99 and applies narrower eGFR, HbA1c and BMI ranges than the source.",
+     "resolution": "The source's ranges used."
+    },
+    {
+     "class": "reference",
+     "finding": "Accepts eGFR from 15 to 140 and BMI from 18.5 to 39.9, where the source allows eGFR up to 150 and BMI below 40.",
+     "resolution": "The source's ranges used; the comparison stays within the calculator's."
+    }
+   ],
    "result": "0.1286"
   },
   {
@@ -160,9 +373,58 @@
    "group": "primary",
    "outcome": "10-year hard ASCVD, ages 40-79, white and African American",
    "paperUrl": "https://doi.org/10.1161/01.cir.0000437741.48606.98",
-   "verification": "ACC CVD Risk Estimator+ code run on 20,000 patients; the guideline's Table A (46/46); R CVrisk and PooledCohort.",
-   "evidence": "A, C, B",
+   "verification": "guideline worked values: 46/46 Table A values; worked example 3/4 at printed precision (guideline truncates an intermediate sum); CVrisk 1.2.1: 19,599 patients, max rel diff 2.2e-13; ascvdcalc 1.0.5: 20,000/20,000 equal at its 2 significant digits; medikquantis (commit fde7c2d): 20,000/20,000 equal at its 0.1% rounding.",
+   "evidence": "B, C",
+   "strongest": true,
    "example": "from cvd_risk import pce\n\npce(age=55, sex=\"female\", race=\"white\", total_chol=5.5, hdl_chol=1.3, sbp=120,\n    bp_treated=0, smoker=0, diabetes=0)",
+   "inputs": [
+    "age",
+    "sex",
+    "race",
+    "total_chol",
+    "hdl_chol",
+    "sbp",
+    "bp_treated",
+    "smoker",
+    "diabetes"
+   ],
+   "discrepancies": [
+    {
+     "class": "reference",
+     "finding": "Returns missing for ages 79.01 to 79.99 and floors risks below 1% at 1%.",
+     "resolution": "Those ages left out and the floor removed before comparison; the guideline followed."
+    },
+    {
+     "class": "reference",
+     "finding": "Uses more decimals than the guideline prints for the baseline survivals, the means and the African American women's coefficients.",
+     "resolution": "The guideline's printed values used; agreement shown with its constants substituted."
+    },
+    {
+     "class": "reference",
+     "finding": "Uses more decimals than the guideline prints for the baseline survivals and the African American women's coefficients.",
+     "resolution": "The guideline's printed values used; agreement with the calculator shown with its constants substituted."
+    },
+    {
+     "class": "reference",
+     "finding": "Applies the equations for white people to African American patients, with the 2013 spreadsheet's extra-decimal constants.",
+     "resolution": "Not counted as agreeing; agreement to 1.1e-13 shown with both changes substituted."
+    },
+    {
+     "class": "reference",
+     "finding": "The coefficient of ln age x ln treated systolic blood pressure for African American women is +6.4321 instead of -6.4321.",
+     "resolution": "Not counted as agreeing; agreement to 8.5e-14 shown with the sign reversed and the ACC calculator's constants."
+    },
+    {
+     "class": "reference",
+     "finding": "Uses the 2013 spreadsheet's extra-decimal constants (those of PooledCohort) and returns missing for ages 79.01 to 79.99.",
+     "resolution": "Agreement shown with its constants substituted."
+    },
+    {
+     "class": "reference",
+     "finding": "A port of the Cerner code: the 2013 spreadsheet's extra-decimal constants; returns missing for ages 79.01 to 79.99.",
+     "resolution": "Agreement shown with its constants substituted."
+    }
+   ],
    "result": "0.02039"
   },
   {
@@ -176,9 +438,34 @@
    "group": "primary",
    "outcome": "10-year general CVD, laboratory and BMI versions",
    "paperUrl": "https://doi.org/10.1161/CIRCULATIONAHA.107.699579",
-   "verification": "The Framingham Heart Study's own calculator spreadsheets, the paper's worked examples (32/32) and R CVrisk.",
-   "evidence": "A, C, B",
+   "verification": "Framingham Heart Study spreadsheets: 1,000 patients x 2 models, max rel diff 2.0e-14 (formulas recalculated by LibreOffice); 8/8 cached risks; worked examples: 2/2 score-sheet cases; 32/32 printed coefficients; CVrisk 1.2.1: 19,646 patients, max rel diff 2.1e-14; cvd-risk-scores 1.0.2: 19,898 patients, max rel diff 2.1e-14; does not import with pydantic 2; framingham_risk (commit ae83f7a): 20,000 patients, max rel diff 1.7e-14.",
+   "evidence": "A, B, C",
+   "strongest": true,
    "example": "from cvd_risk import framingham\n\nframingham(age=61, sex=\"female\", sbp=124, bp_treated=0, smoker=1, diabetes=0,\n           total_chol=4.65, hdl_chol=1.22)",
+   "inputs": [
+    "age",
+    "sex",
+    "sbp",
+    "bp_treated",
+    "smoker",
+    "diabetes",
+    "total_chol=None",
+    "hdl_chol=None",
+    "bmi=None",
+    "model='lab'"
+   ],
+   "discrepancies": [
+    {
+     "class": "reference",
+     "finding": "Returns missing for ages 74.01 to 74.99, floors risks below 1% at 1% and caps the BMI model at 30%.",
+     "resolution": "Excluded before comparison; the publication followed."
+    },
+    {
+     "class": "reference",
+     "finding": "Does not import with pydantic 2, which its requirements allow, and rejects age 30.",
+     "resolution": "Run with pydantic 1.10.21; age 30 left out of the comparison."
+    }
+   ],
    "result": "0.1045"
   },
   {
@@ -192,9 +479,39 @@
    "group": "primary",
    "outcome": "10-year CVD risk with hsCRP and parental history",
    "paperUrl": "https://doi.org/10.1001/jama.297.6.611",
-   "verification": "Nancy Cook's own SAS code (senior author) run on 2,000 patients: exact for men; for women its baseline survival differs from the paper's (documented). 19/19 printed terms; 17/17 worked examples.",
-   "evidence": "A (men), C",
+   "verification": "N. Cook's SAS program: men 1,022/1,022 (max 1.9e-13 points); women: baseline survival 0.989057 vs printed 0.98634; worked examples: 17/17 within printed precision (14 exact); 19/19 printed terms.",
+   "evidence": "A (partial), C",
+   "strongest": false,
    "example": "from cvd_risk import reynolds\n\nreynolds(age=60, sex=\"female\", sbp=135, total_chol=5.7, hdl_chol=1.3, hscrp=3.0,\n         smoker=0, parental_history=1)",
+   "inputs": [
+    "age",
+    "sex",
+    "sbp",
+    "total_chol",
+    "hdl_chol",
+    "hscrp",
+    "smoker",
+    "parental_history",
+    "diabetes=0",
+    "hba1c=nan"
+   ],
+   "discrepancies": [
+    {
+     "class": "reference",
+     "finding": "The women's baseline survival is 0.989057; the paper prints 0.98634, which its own Table 6 requires.",
+     "resolution": "The printed value used."
+    },
+    {
+     "class": "reference",
+     "finding": "Uses 3.193 for the coefficient of log systolic pressure in women where the paper prints 3.137, and advises entering HbA1c 5.0 for women without diabetes.",
+     "resolution": "Reported; with 3.137 substituted, 978 of 978 equal."
+    },
+    {
+     "class": "ours",
+     "finding": "Coefficients did not match the published formula.",
+     "resolution": "Re-implemented from the papers in version 2."
+    }
+   ],
    "result": "0.05208"
   },
   {
@@ -208,9 +525,34 @@
    "group": "primary",
    "outcome": "10-year CVD risk with ethnicity, deprivation and clinical conditions",
    "paperUrl": "https://doi.org/10.1136/bmj.j2099",
-   "verification": "ClinRisk's own C code and R QRISK3 (LGPL-3.0 module).",
+   "verification": "developers' C code: 30,000 patients, max rel diff 4.1e-14; QRISK3 0.6.0: 30,000 patients, max rel diff 4.1e-14; qrisk3-2017 1.0.0 (npm): 30,000 patients, max rel diff 4.1e-14; sisuwellness-qrisk3 1.0.2 (npm): 30,000 patients, max rel diff 4.1e-14.",
    "evidence": "A, B",
+   "strongest": true,
    "example": "from cvd_risk import qrisk3\n\nqrisk3(age=64, sex=\"female\", ethnicity=\"indian\", smoking=\"non\", bmi=27, chol_hdl_ratio=4.0,\n       sbp=140, sbp_sd=8, townsend=0)",
+   "inputs": [
+    "age",
+    "sex",
+    "ethnicity",
+    "smoking",
+    "bmi",
+    "chol_hdl_ratio",
+    "sbp",
+    "sbp_sd",
+    "townsend=0.0",
+    "diabetes='none'",
+    "af=0",
+    "atypical_antipsychotics=0",
+    "corticosteroids=0",
+    "erectile_dysfunction=0",
+    "migraine=0",
+    "rheumatoid_arthritis=0",
+    "ckd=0",
+    "severe_mental_illness=0",
+    "sle=0",
+    "bp_treated=0",
+    "family_history=0"
+   ],
+   "discrepancies": [],
    "result": "0.1135"
   },
   {
@@ -224,15 +566,33 @@
    "group": "primary",
    "outcome": "10-year CVD risk with ethnicity, deprivation and clinical conditions",
    "paperUrl": "https://doi.org/10.1136/bmj.39609.449676.25",
-   "verification": "ClinRisk's own C code, including its 30,000-patient validation (2.9e-13) (LGPL-3.0 module).",
-   "evidence": "A",
+   "verification": "developers' C code: 30,000 patients (9,188 rejected by both), max rel diff 2.9e-13; qrisk2-2014 0.1.1 (npm): 20,812 patients equal at its 6 decimals of a percentage.",
+   "evidence": "A, B",
+   "strongest": true,
    "example": "from cvd_risk import qrisk2\n\nqrisk2(age=64, sex=\"female\", ethnicity=\"indian\", smoking=\"non\", bmi=27, chol_hdl_ratio=4.0, sbp=140)",
+   "inputs": [
+    "age",
+    "sex",
+    "ethnicity",
+    "smoking",
+    "bmi",
+    "chol_hdl_ratio",
+    "sbp",
+    "townsend=0.0",
+    "diabetes='none'",
+    "af=0",
+    "rheumatoid_arthritis=0",
+    "ckd=0",
+    "bp_treated=0",
+    "family_history=0"
+   ],
+   "discrepancies": [],
    "result": "0.1107"
   },
   {
    "slug": "finrisk",
    "report": "https://github.com/m-aljasem/PyCVDRisk/blob/HEAD/reference/finrisk/REPORT.md",
-   "name": "FINRISK",
+   "name": "FINRISKI 2.0",
    "fullName": "FINRISKI 2.0 calculator",
    "year": "2020",
    "region": "Finland",
@@ -240,9 +600,23 @@
    "group": "primary",
    "outcome": "10-year CHD, stroke and combined risk, ages 30-74",
    "paperUrl": "https://www.laakarilehti.fi/tieteessa/alkuperaistutkimukset/sepelvaltimotaudin-ja-aivohalvauksen-riskin-arviointi-finriski-2.0-laskurilla/en",
-   "verification": "Official Finnish calculator: 560 values, max relative difference 3e-16 (40 more floored by its display); Table 1 (4/4 equations).",
+   "verification": "official calculator (Duodecim): 560/600 values at max rel diff 2.9e-16; 40 floored by the calculator's display; printed equations: 4/4 equations equal Table 1.",
    "evidence": "A, C",
+   "strongest": true,
    "example": "from cvd_risk import finrisk\n\nfinrisk(age=50, sex=\"male\", smoker=1, total_chol=6.0, hdl_chol=1.3, sbp=140,\n        diabetes=0, parent_mi=1, parent_stroke=0, outcome=\"cvd\")",
+   "inputs": [
+    "age",
+    "sex",
+    "smoker",
+    "total_chol",
+    "hdl_chol",
+    "sbp",
+    "diabetes",
+    "parent_mi",
+    "parent_stroke",
+    "outcome='cvd'"
+   ],
+   "discrepancies": [],
    "result": "0.1048"
   },
   {
@@ -256,9 +630,25 @@
    "group": "primary",
    "outcome": "10-year ASCVD, hard CAD and stroke, ages 18+",
    "paperUrl": "https://doi.org/10.1161/JAHA.124.035930",
-   "verification": "Implemented from Table 2 and the supplement's SPSS syntax (32/32 terms agree); no worked example or calculator exists.",
+   "verification": "printed table and statistical syntax: 32/32 terms: Data S1 syntax equals Table 2; no worked example.",
    "evidence": "C",
+   "strongest": false,
    "example": "from cvd_risk import adrs\n\nadrs(age=50, sex=\"male\", smoker=1, sbp=135, dbp=85, tc_hdl=4.5, diabetes=0,\n     hypertension=1, bp_treated=1, vitamin_d=25, egfr=95, outcome=\"ascvd\")",
+   "inputs": [
+    "age",
+    "sex",
+    "smoker",
+    "sbp",
+    "dbp",
+    "tc_hdl",
+    "diabetes",
+    "hypertension",
+    "bp_treated",
+    "vitamin_d",
+    "egfr",
+    "outcome='ascvd'"
+   ],
+   "discrepancies": [],
    "result": "0.1541"
   },
   {
@@ -272,9 +662,34 @@
    "group": "primary",
    "outcome": "10-year major coronary event category (men and women 20-75) and ischaemic stroke/TIA risk (35-65)",
    "paperUrl": "https://doi.org/10.1111/j.1365-2362.2007.01888.x",
-   "verification": "Tables 2-4 and 6-7 checked against the paper (50/50 point bands, 95/95 risk-table rows, 39/39 stroke risks); 1 printed overlap documented.",
+   "verification": "printed point tables: 50/50 bands, 95/95 risk-table rows, 39/39 stroke risks.",
    "evidence": "C",
+   "strongest": false,
    "example": "from cvd_risk import procam\n\nprocam(age=50, sex=\"male\", ldl_chol=4.4, hdl_chol=1.0, triglycerides=2.0, sbp=140,\n       smoker=1, diabetes=0, family_history=0)",
+   "inputs": [
+    "age",
+    "sex",
+    "ldl_chol",
+    "hdl_chol",
+    "triglycerides",
+    "sbp",
+    "smoker",
+    "diabetes",
+    "family_history",
+    "output='points'"
+   ],
+   "discrepancies": [
+    {
+     "class": "reference",
+     "finding": "Weights male sex 4 points where Table 6 prints 6, and its points-to-risk table rises above Table 7 from 55 points.",
+     "resolution": "The published tables followed."
+    },
+    {
+     "class": "ambiguity",
+     "finding": "Each row prints its first category as '< n' and the next as starting at n+1, so the value n belongs to no category; one row does not tile.",
+     "resolution": "'<' read as '\u2264'."
+    }
+   ],
    "result": "42"
   },
   {
@@ -288,9 +703,38 @@
    "group": "primary",
    "outcome": "10-year coronary events, ages 35-74",
    "paperUrl": "https://doi.org/10.1016/s0300-8932(03)76861-4",
-   "verification": "Official REGICOR charts (men 198/200 cells within 0.01 points; women within 1 point); Wilson 1998 Table 6 verbatim; both worked examples.",
-   "evidence": "A, C",
+   "verification": "official charts: men 198/200 cells; women within 1 point (their 65-74 panel repeats 55-64); printed tables and worked examples: Wilson Table 6 verbatim; 18/19 Rev Esp Cardiol rows; 40/40 bands; both worked examples.",
+   "evidence": "C",
+   "strongest": false,
    "example": "from cvd_risk import regicor\n\nregicor(age=55, sex=\"male\", total_chol=6.0, hdl_chol=1.15, sbp=145, dbp=90,\n        diabetes=0, smoker=1)",
+   "inputs": [
+    "age",
+    "sex",
+    "total_chol",
+    "hdl_chol",
+    "sbp",
+    "dbp",
+    "diabetes",
+    "smoker",
+    "calibration='gerona'"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "The panel for ages 65-74 repeats the 55-64 panel cell for cell; the paper does not say why.",
+     "resolution": "Reported."
+    },
+    {
+     "class": "publication",
+     "finding": "The intermediate step 4.496 - 3.489 is printed as 0.986; it is 1.007.",
+     "resolution": "Reported."
+    },
+    {
+     "class": "ours",
+     "finding": "Implemented a different REGICOR publication, with coefficients printed to two decimals, which reproduced about half of the official chart cells.",
+     "resolution": "Replaced by the function of the official charts."
+    }
+   ],
    "result": "0.09013"
   },
   {
@@ -304,9 +748,32 @@
    "group": "primary",
    "outcome": "5-year CVD (primary prevention, BMI, policy, type 2 diabetes), major bleeding, after CVD and after ACS",
    "paperUrl": "https://doi.org/10.1016/S0140-6736(18)30664-0",
-   "verification": "The authors' R code run unmodified (21,000 patients, max difference 5e-13); 49/49 printed table rows and both worked examples.",
-   "evidence": "A, C",
+   "verification": "developers' R code: 7 x 3,000 patients, max abs diff 5.0e-13; every constant identical; printed tables and worked examples: 49/49 rows; 2/2 worked examples.",
+   "evidence": "A (partial), C",
+   "strongest": false,
    "example": "from cvd_risk import predict_cvd\n\npredict_cvd(age=55, sex=\"female\", ethnicity=\"maori\", nzdep=4, smoking=\"ex\", diabetes=0,\n            af=0, family_history=1, sbp=140, tc_hdl=4.5, bp_meds=1, lipid_meds=0,\n            antithrombotic=0)",
+   "inputs": [
+    "age",
+    "sex",
+    "ethnicity",
+    "nzdep",
+    "smoking",
+    "diabetes",
+    "af",
+    "family_history",
+    "sbp",
+    "tc_hdl",
+    "bp_meds",
+    "lipid_meds",
+    "antithrombotic"
+   ],
+   "discrepancies": [
+    {
+     "class": "reference",
+     "finding": "Clamps ages above 79 to 80; tests body-mass index, HbA1c, creatinine and blood pressure bands with integer membership, so non-integer values between bands get the reference category; reads 'M' and 'Male' as female in two models; in the type 2 diabetes model, can assign other rows' albumin-to-creatinine ratio in mixed-sex batches; scores missing binary inputs as 0.",
+     "resolution": "Gap-free bands, case-insensitive sex, per-row ratio and missing results for missing inputs."
+    }
+   ],
    "result": "0.04919"
   },
   {
@@ -320,9 +787,38 @@
    "group": "conditions",
    "outcome": "10-year recurrent CVD risk and CVD-free life expectancy in established CVD",
    "paperUrl": "https://doi.org/10.1161/JAHA.118.009217",
-   "verification": "The authors' calculator spreadsheet (600 patients, 3e-15); a life-expectancy defect in it documented.",
-   "evidence": "A",
+   "verification": "developers' calculator spreadsheet: 10-year risk max rel diff 3.1e-15; life expectancy 547/600 (calculator defect in 53).",
+   "evidence": "A (partial)",
+   "strongest": false,
    "example": "from cvd_risk import smart_reach\n\nsmart_reach(age=65, sex=\"male\", smoker=0, diabetes=1, sbp=135, total_chol=4.5,\n            creatinine=90, cad=1, cerebrovascular=0, pad=0)",
+   "inputs": [
+    "age",
+    "sex",
+    "smoker",
+    "diabetes",
+    "sbp",
+    "total_chol",
+    "creatinine",
+    "cad",
+    "cerebrovascular",
+    "pad",
+    "af=0",
+    "heart_failure=0",
+    "region='western_europe'",
+    "outcome='risk10'"
+   ],
+   "discrepancies": [
+    {
+     "class": "reference",
+     "finding": "Life expectancy misplaced whenever the yearly risks sum to more than 1 at some age, because the spreadsheet counts rows with negative survival as if survival were above one half.",
+     "resolution": "The first crossing of one half used; the calculator's rule reproduces its output for all 600."
+    },
+    {
+     "class": "reference",
+     "finding": "Computes the 10-year risk without competing death from other causes and the life expectancy as a mean, where the authors' calculator uses the cumulative incidence and the median; uses the supplement's 4-decimal coefficients.",
+     "resolution": "Not counted as agreeing; agreement to 1.4e-15 shown with its rules and coefficients substituted."
+    }
+   ],
    "result": "0.3547"
   },
   {
@@ -336,9 +832,29 @@
    "group": "primary",
    "outcome": "Lifetime risk to 80, CVD-free life expectancy and treatment benefit",
    "paperUrl": "https://pubmed.ncbi.nlm.nih.gov/?term=Hageman+LIFE-CVD2+Eur+J+Prev+Cardiol+2024",
-   "verification": "The authors' 16 published charts (7,167/7,168 cells within printed precision).",
-   "evidence": "A",
+   "verification": "developers' 16 published charts: 7,167/7,168 cells within half a printed unit; printed supplement tables: 36/36 coefficients, 264 baseline survivals, 32 scales.",
+   "evidence": "C",
+   "strongest": false,
    "example": "from cvd_risk import life_cvd2\n\nlife_cvd2(age=50, sex=\"female\", smoker=1, sbp=150, total_chol=6.0, hdl_chol=1.4,\n          region=\"moderate\", outcome=\"lifetime_risk\")",
+   "inputs": [
+    "age",
+    "sex",
+    "smoker",
+    "sbp",
+    "total_chol",
+    "hdl_chol",
+    "region",
+    "outcome='lifetime_risk'",
+    "hr_cvd=1.0",
+    "hr_non_cvd=1.0"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "The row for age 65-69 and systolic blood pressure 100-119 mmHg is computed at age 62, the midpoint of the 60-64 band, in all 16 charts.",
+     "resolution": "Reported; the model is unaffected."
+    }
+   ],
    "result": "0.2364"
   },
   {
@@ -352,9 +868,37 @@
    "group": "conditions",
    "outcome": "10-year and lifetime CVD risk and CVD-free life expectancy in type 2 diabetes",
    "paperUrl": "https://pubmed.ncbi.nlm.nih.gov/?term=Ostergaard+DIAL2+Eur+J+Prev+Cardiol+2023",
-   "verification": "Official U-Prevent calculator (58/60 displayed values, 20 patients; 2 mis-copied) and the paper's two worked examples.",
+   "verification": "official calculator (U-Prevent): 58/60 displayed values (2 mis-copied when recorded); worked examples: 6/6 printed values (example B with eGFR 90, not the caption's 70).",
    "evidence": "A, C",
+   "strongest": true,
    "example": "from cvd_risk import dial2\n\ndial2(age=60, sex=\"male\", smoker=0, sbp=140, total_chol=5.0, hdl_chol=1.1, hba1c=58,\n      egfr=80, age_at_diagnosis=55, region=\"moderate\", outcome=\"lifetime_risk\")",
+   "inputs": [
+    "age",
+    "sex",
+    "smoker",
+    "sbp",
+    "total_chol",
+    "hdl_chol",
+    "hba1c",
+    "egfr",
+    "age_at_diagnosis",
+    "region",
+    "outcome='lifetime_risk'",
+    "hr_cvd=1.0",
+    "hr_non_cvd=1.0"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "Example B is drawn with eGFR 90, not the 70 stated in the caption and the text.",
+     "resolution": "Reported."
+    },
+    {
+     "class": "ours",
+     "finding": "For two patients the recorded value was the previous patient's life expectancy.",
+     "resolution": ""
+    }
+   ],
    "result": "0.4582"
   },
   {
@@ -368,9 +912,20 @@
    "group": "conditions",
    "outcome": "Stroke risk points in atrial fibrillation (0-9)",
    "paperUrl": "https://doi.org/10.1378/chest.09-1584",
-   "verification": "Every input combination at every age cut point (640/640) against the paper's point table; R cliot and MedCalc-Bench (640/640 each).",
-   "evidence": "C, B",
+   "verification": "published definitions: 640/640 combinations; CHA2DS2-VA 320/320; cliot 1.0.0: 640/640 combinations; CHA2DS2-VA 320/320 as CHA2DS2-VASc with sex male; MedCalc-Bench: 640/640 combinations; CHA2DS2-VA 320/320 as CHA2DS2-VASc with sex male; medikquantis (commit fde7c2d): 640/640 combinations.",
+   "evidence": "B, C",
+   "strongest": true,
    "example": "from cvd_risk import cha2ds2_vasc\n\ncha2ds2_vasc(age=72, sex=\"female\", heart_failure=0, hypertension=1, diabetes=0,\n             stroke_tia_te=0, vascular_disease=0)",
+   "inputs": [
+    "age",
+    "sex",
+    "heart_failure",
+    "hypertension",
+    "diabetes",
+    "stroke_tia_te",
+    "vascular_disease"
+   ],
+   "discrepancies": [],
    "result": "3"
   },
   {
@@ -384,9 +939,18 @@
    "group": "conditions",
    "outcome": "Stroke risk points in atrial fibrillation (0-6)",
    "paperUrl": "https://doi.org/10.1001/jama.285.22.2864",
-   "verification": "Every input combination at every age cut point (160/160) against the paper's point table; R cliot (160/160).",
-   "evidence": "C, B",
+   "verification": "published definitions: 160/160 combinations; cliot 1.0.0: 160/160 combinations.",
+   "evidence": "B, C",
+   "strongest": true,
    "example": "from cvd_risk import chads2\n\nchads2(age=76, heart_failure=1, hypertension=1, diabetes=0, stroke_tia=0)",
+   "inputs": [
+    "age",
+    "heart_failure",
+    "hypertension",
+    "diabetes",
+    "stroke_tia"
+   ],
+   "discrepancies": [],
    "result": "3"
   },
   {
@@ -400,9 +964,22 @@
    "group": "conditions",
    "outcome": "Major bleeding risk points on anticoagulation (0-9)",
    "paperUrl": "https://doi.org/10.1378/chest.10-0134",
-   "verification": "Every input combination at every age cut point (2,560/2,560) against the paper's point table; R cliot and MedCalc-Bench (2,560/2,560 each).",
-   "evidence": "C, B",
+   "verification": "published definitions: 2,560/2,560 combinations; cliot 1.0.0: 2,560/2,560 combinations; MedCalc-Bench: 2,560/2,560 combinations; medikquantis (commit fde7c2d): 2,560/2,560 combinations.",
+   "evidence": "B, C",
+   "strongest": true,
    "example": "from cvd_risk import has_bled\n\nhas_bled(age=70, hypertension=1, abnormal_renal=0, abnormal_liver=0, stroke=0,\n         bleeding=0, labile_inr=1, drugs=1, alcohol=0)",
+   "inputs": [
+    "age",
+    "hypertension",
+    "abnormal_renal",
+    "abnormal_liver",
+    "stroke",
+    "bleeding",
+    "labile_inr",
+    "drugs",
+    "alcohol"
+   ],
+   "discrepancies": [],
    "result": "4"
   },
   {
@@ -416,9 +993,25 @@
    "group": "acute",
    "outcome": "Major adverse cardiac events in chest pain (0-10)",
    "paperUrl": "https://pubmed.ncbi.nlm.nih.gov/?term=HEART+score+chest+pain+Six+Backus+2008",
-   "verification": "Published point rules (18/18); R RiskScorescvd (5,000 patients identical).",
-   "evidence": "C, B",
+   "verification": "published definitions and the developers' score card: 18/18 rules; 243/243 card combinations; RiskScorescvd 0.3.1: 5,000/5,000 identical scores.",
+   "evidence": "B, C",
+   "strongest": true,
    "example": "from cvd_risk import heart\n\nheart(history=1, ecg=1, age=58, risk_factors=2, atherosclerosis=0, troponin_ratio=0.5)",
+   "inputs": [
+    "history",
+    "ecg",
+    "age",
+    "risk_factors",
+    "atherosclerosis",
+    "troponin_ratio"
+   ],
+   "discrepancies": [
+    {
+     "class": "ambiguity",
+     "finding": "The developers' material disagrees with itself at three cut points: age 45 and troponin at 1 and 3 times the upper limit.",
+     "resolution": "The rules stated in both papers used."
+    }
+   ],
    "result": "4"
   },
   {
@@ -432,9 +1025,26 @@
    "group": "acute",
    "outcome": "14-day adverse events in UA/NSTEMI (0-7)",
    "paperUrl": "https://doi.org/10.1001/jama.284.7.835",
-   "verification": "The TIMI Study Group's own calculator app (128/128 input combinations); published point rules (11/11); R RiskScorescvd (5,000 patients identical).",
-   "evidence": "A, C, B",
+   "verification": "TIMI Study Group calculator app: 128/128 input combinations (second pass); published definitions: 11/11 rules; RiskScorescvd 0.3.1: 5,000/5,000 identical scores.",
+   "evidence": "A, B, C",
+   "strongest": true,
    "example": "from cvd_risk import timi\n\ntimi(age=68, risk_factors=3, coronary_stenosis=1, st_deviation=1, anginal_events_24h=2,\n     aspirin_7d=1, elevated_markers=0)",
+   "inputs": [
+    "age",
+    "risk_factors",
+    "coronary_stenosis",
+    "st_deviation",
+    "anginal_events_24h",
+    "aspirin_7d",
+    "elevated_markers"
+   ],
+   "discrepancies": [
+    {
+     "class": "ours",
+     "finding": "In the first pass one combination was read before the page had updated.",
+     "resolution": "Second pass used."
+    }
+   ],
    "result": "6"
   },
   {
@@ -448,9 +1058,27 @@
    "group": "acute",
    "outcome": "Low-risk chest pain identification in the emergency department",
    "paperUrl": "https://pubmed.ncbi.nlm.nih.gov/?term=Than+EDACS+Emerg+Med+Australas+2014",
-   "verification": "Published point rules (29/29); R RiskScorescvd (5,000 patients identical).",
-   "evidence": "C, B",
+   "verification": "published definitions: 29/29 rules; 35,712/35,712 grid combinations; RiskScorescvd 0.3.1: 5,000/5,000 identical scores.",
+   "evidence": "B, C",
+   "strongest": true,
    "example": "from cvd_risk import edacs\n\nedacs(age=52, sex=\"male\", known_cad=0, risk_factors=2, diaphoresis=0,\n      radiates_arm_shoulder=1, pleuritic=0, palpation=0)",
+   "inputs": [
+    "age",
+    "sex",
+    "known_cad",
+    "risk_factors",
+    "diaphoresis",
+    "radiates_arm_shoulder",
+    "pleuritic",
+    "palpation"
+   ],
+   "discrepancies": [
+    {
+     "class": "reference",
+     "finding": "Applies the item for known coronary disease or three or more risk factors at every age, not only from 18 to 50.",
+     "resolution": "Reported."
+    }
+   ],
    "result": "17"
   },
   {
@@ -464,9 +1092,32 @@
    "group": "acute",
    "outcome": "In-hospital (Granger 2003) and 6-month post-discharge (Eagle 2004) mortality points in ACS",
    "paperUrl": "https://doi.org/10.1001/archinte.163.19.2345",
-   "verification": "Published nomograms (78/78 bands at both ends); the 6-month score equals the developers' archived GRACE calculator on all 87,808 band combinations.",
-   "evidence": "A (6-month), C (in-hospital)",
+   "verification": "developers' calculator (archived 2004 and 2013 builds): 6-month score 87,808/87,808 band combinations; its in-hospital score is a later nomogram; printed nomograms: 78/78 bands at both ends; worked examples follow a different band-edge reading (ambiguity resolved by the developers); developers' methods document (2010): 29/29 bands equal the continuous score at band midpoints, rounded down.",
+   "evidence": "A (partial), C",
+   "strongest": false,
    "example": "from cvd_risk import grace_hospital\n\ngrace_hospital(killip=1, sbp=120, heart_rate=90, age=70, creatinine=1.2,\n               cardiac_arrest=0, st_deviation=1, elevated_enzymes=1)",
+   "inputs": [
+    "killip",
+    "sbp",
+    "heart_rate",
+    "age",
+    "creatinine",
+    "cardiac_arrest",
+    "st_deviation",
+    "elevated_enzymes"
+   ],
+   "discrepancies": [
+    {
+     "class": "ambiguity",
+     "finding": "Both worked examples place a value on a band's printed lower edge in the band below, which the printed table does not.",
+     "resolution": "The printed table followed, as the developers confirmed."
+    },
+    {
+     "class": "reference",
+     "finding": "The in-hospital death result uses a revised nomogram with other points than Figure 4.",
+     "resolution": "Figure 4 kept, as confirmed by its authors."
+    }
+   ],
    "result": "176"
   },
   {
@@ -480,9 +1131,36 @@
    "group": "acute",
    "outcome": "1- and 3-year death, and death or MI, after ACS admission; with substitutions for creatinine and Killip class",
    "paperUrl": "https://doi.org/10.1136/bmjopen-2013-004425",
-   "verification": "The developers' calculator code run unmodified (24,572/24,572 displayed values); Fox 2014 Table 2 (24/24 hazard ratios).",
-   "evidence": "A, C",
+   "verification": "developers' web calculator code: 24,572/24,572 displayed values (6,143 combinations x 4 outcomes); unrounded differences up to 1.7e-07, the printed precision of the calculator's lookup tables; developers' 1-year death code (grace.js): 500 patients x 2 models, max rel diff 1.9e-14 (run unmodified in Node); developers' worked examples in the calculator tests: 4/4; printed hazard ratios: 24/24 hazard ratios of Table 2.",
+   "evidence": "A (partial), C",
+   "strongest": false,
    "example": "from cvd_risk import grace2\n\ngrace2(age=70, heart_rate=90, sbp=120, cardiac_arrest=0, st_deviation=1,\n       elevated_enzymes=1, creatinine=1.2, killip=1, horizon=1, outcome=\"death\")",
+   "inputs": [
+    "age",
+    "heart_rate",
+    "sbp",
+    "cardiac_arrest",
+    "st_deviation",
+    "elevated_enzymes",
+    "creatinine=None",
+    "killip=None",
+    "renal_insufficiency=None",
+    "diuretic=None",
+    "horizon=1",
+    "outcome='death'"
+   ],
+   "discrepancies": [
+    {
+     "class": "reference",
+     "finding": "(1) Evaluates the spline models at one value per band of heart rate, blood pressure and creatinine, although the paper says version 2.0 uses the model estimates directly. (2) Its 3-year death blood pressure values fit no spline and, below 130 mmHg, not the hazard ratio printed in Table 2. (3) Its 6-month death result (the 2006 admission-to-6-month nomogram, not a GRACE 2.0 model) uses the in-hospital nomogram's heart-rate value for 150-199 beats per minute.",
+     "resolution": "(1) Continuous inputs; equal to the calculator at its band values. (2) The calculator's band values used, the only source for this term. (3) Reported; that nomogram is not implemented."
+    },
+    {
+     "class": "reference",
+     "finding": "Computes the 2006 six-month death points, not the GRACE 2.0 models.",
+     "resolution": "Reported."
+    }
+   ],
    "result": "0.132"
   },
   {
@@ -496,9 +1174,35 @@
    "group": "conditions",
    "outcome": "10-year recurrent MI, stroke or vascular death, ages 40-80",
    "paperUrl": "https://pubmed.ncbi.nlm.nih.gov/?term=Hageman+SMART2+Eur+Heart+J+2022",
-   "verification": "Official U-Prevent calculator (50/50 comparable patients); the supplement's SBP scale and a missing constant recovered from it.",
+   "verification": "official calculator (U-Prevent): 49/49 distinct comparable patients: 30 in round 1 and 19 new in round 2, where patient 100 repeated patient 0 and 2 patients had treatments SMART2 does not model.",
    "evidence": "A",
+   "strongest": false,
    "example": "from cvd_risk import smart2\n\nsmart2(age=65, sex=\"male\", smoker=0, diabetes=1, sbp=135, non_hdl_chol=3.5, egfr=75,\n       hscrp=2.0, years_since_diagnosis=5, cad=1, cerebrovascular=0, pad=0, aaa=0,\n       region=\"europe_moderate\")",
+   "inputs": [
+    "age",
+    "sex",
+    "smoker",
+    "diabetes",
+    "sbp",
+    "non_hdl_chol",
+    "egfr",
+    "hscrp",
+    "years_since_diagnosis",
+    "cad",
+    "cerebrovascular",
+    "pad",
+    "aaa",
+    "region",
+    "antithrombotic=0",
+    "horizon=10"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "(1) The systolic blood pressure coefficient carries no unit; it applies per 10 mmHg, as the article's Table 2 states. (2) A constant of 0.211 needed to reproduce the calculator is missing from the linear predictor.",
+     "resolution": "(1) Per 10 mmHg used; tested on held-out patients. (2) Recovered from the calculator and tested on held-out patients."
+    }
+   ],
    "result": "0.4083"
   },
   {
@@ -512,9 +1216,34 @@
    "group": "primary",
    "outcome": "10-year CVD risk with social deprivation (SIMD) and family history, ages 30-74",
    "paperUrl": "https://pubmed.ncbi.nlm.nih.gov/?term=Welsh+ASSIGN+version+2.0+Heart+2025",
-   "verification": "Version 2.0: official NHS Scotland calculator, 200/200 displayed scores; version 1.0: constants vs the 2007 appendix.",
-   "evidence": "A (2.0), C (1.0)",
+   "verification": "official calculator (NHS Scotland; version 2.0): 200/200 displayed scores; developers' offline calculator 1.5.1 (version 1.0): 1,000/1,000 within 5.7e-14 points (archived 2014 code, run in Node); printed appendix (version 1.0) and supplement (version 2.0): every beta, mean and survival found in the PDF text; 0.2286 typo identified.",
+   "evidence": "A, C",
+   "strongest": true,
    "example": "from cvd_risk import assign\n\nassign(age=55, sex=\"male\", total_chol=6.0, hdl_chol=1.2, sbp=140, diabetes=0,\n       family_history=1, cigarettes_per_day=10, simd_score=20)",
+   "inputs": [
+    "age",
+    "sex",
+    "total_chol",
+    "hdl_chol",
+    "sbp",
+    "diabetes",
+    "family_history",
+    "cigarettes_per_day",
+    "simd_score",
+    "version=2"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "The men's total cholesterol coefficient is printed 0.2286 in the mean term, against 0.22286 elsewhere and in the calculator.",
+     "resolution": "0.22286 used, as in the calculator."
+    },
+    {
+     "class": "publication",
+     "finding": "The cigarettes term is printed twice in the linear predictor.",
+     "resolution": "Term used once, as in the 2007 appendix and the developers' offline code."
+    }
+   ],
    "result": "12.5"
   },
   {
@@ -528,9 +1257,32 @@
    "group": "primary",
    "outcome": "10-year first major CVD event, ages 35-69",
    "paperUrl": "https://riviste.unimi.it/index.php/ijphjournal/article/view/23215",
-   "verification": "Official ISS online calculator (300/300 displayed values); Table 2 hazard ratios (13/14; 1 misprint).",
+   "verification": "official calculator (Istituto Superiore di Sanit\u00e0): 300/300 displayed values; printed hazard ratios: 13/14 Table 2 hazard ratios (men's HDL hazard ratio misprinted).",
    "evidence": "A, C",
+   "strongest": true,
    "example": "from cvd_risk import cuore\n\ncuore(age=55, sex=\"male\", sbp=140, tc=220, hdl=50, smoker=1, diabetes=0, bp_treatment=0)",
+   "inputs": [
+    "age",
+    "sex",
+    "sbp",
+    "tc",
+    "hdl",
+    "smoker",
+    "diabetes",
+    "bp_treatment"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "The men's HDL cholesterol hazard ratios are printed 1.60 and 0.60; the coefficient gives 1.20 and 0.83.",
+     "resolution": "Coefficient used."
+    },
+    {
+     "class": "reference",
+     "finding": "Rounds the mean of the two blood pressure readings half to even, which neither the page nor the paper states.",
+     "resolution": "Reproduced in the comparison, not in the package."
+    }
+   ],
    "result": "0.08358"
   },
   {
@@ -544,9 +1296,31 @@
    "group": "primary",
    "outcome": "10-year first ASCVD event (MI, CHD death, stroke) with waist, region and urbanisation",
    "paperUrl": "https://doi.org/10.1161/CIRCULATIONAHA.116.022367",
-   "verification": "Official calculator (cvdrisk.com.cn): 550/550 displayed values with coefficients recovered within 0.005 of the paper's; the printed 2-decimal coefficients alone miss it by up to 12.7 points.",
-   "evidence": "A, C",
+   "verification": "official calculator (National Center for Cardiovascular Diseases): 550/550 displayed values with recovered coefficients; 144/150 held out; printed coefficients and worked examples: recovered coefficients within 0.005 of every printed one; printed coefficients miss the calculator by up to 12.7 points.",
+   "evidence": "A, C (partial)",
+   "strongest": false,
    "example": "from cvd_risk import china_par\n\nchina_par(age=60, sex=\"male\", sbp=130, bp_treated=0, total_chol=5.4, hdl_chol=1.4,\n          waist=80, smoker=0, diabetes=1, north=1, urban=1, family_history=0)",
+   "inputs": [
+    "age",
+    "sex",
+    "sbp",
+    "bp_treated",
+    "total_chol",
+    "hdl_chol",
+    "waist",
+    "smoker",
+    "diabetes",
+    "north",
+    "urban",
+    "family_history"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "(1) Coefficients printed to two decimals and baseline survival to 0.97 and 0.99 do not reproduce the developers' calculator. (2) Five of eight risks in Table 2 differ from the developers' calculator by 0.1 to 0.3 points. (3) The women's worked example enters diabetes as absent although it is stated as present.",
+     "resolution": "(1) Full-precision coefficients recovered from the calculator. (2) Reported. (3) Reported."
+    }
+   ],
    "result": "0.109"
   },
   {
@@ -560,9 +1334,29 @@
    "group": "primary",
    "outcome": "10-year CHD points with CKD, total- or LDL-cholesterol sheet",
    "paperUrl": "https://pubmed.ncbi.nlm.nih.gov/?term=Nishimura+Suita+J+Atheroscler+Thromb+2014",
-   "verification": "Point sheets checked against the paper's Cox coefficients; one baseline survival fits both probability tables; two web calculators of the JAS 2017 adaptation agree on every shared item.",
-   "evidence": "C (+ partial B)",
+   "verification": "printed coefficients and probability tables: LDL sheet = 10 x beta for every entry; TC sheet 3 entries differ; one baseline survival fits both probability tables; NCVC press-release sheet (LDL sheet): 28/28 point entries and 9/9 probability rows; two web calculators of the JAS 2017 adaptation: equal on every shared item.",
+   "evidence": "B (partial), C",
+   "strongest": false,
    "example": "from cvd_risk import suita\n\nsuita(age=55, sex=\"male\", smoker=1, diabetes=0, sbp=140, dbp=85, hdl=50, egfr=70, tc=220)",
+   "inputs": [
+    "age",
+    "sex",
+    "smoker",
+    "diabetes",
+    "sbp",
+    "dbp",
+    "hdl",
+    "egfr",
+    "tc=None",
+    "ldl=None"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "(1) Two point values depart from ten times their coefficients: HDL of 60 mg/dL or more, -5 against -4; CKD stage 4-5, 15 against 13. (2) The first age band is labelled 36-45, but its 30 points are computed at 39.5, the midpoint of 35-44. (3) Band edges leave values uncovered: HDL cholesterol of 35 mg/dL and total cholesterol of 280 mg/dL.",
+     "resolution": "(1) The sheet's points used as printed. (2) The printed labels followed. (3) Uncovered values placed in the higher band."
+    }
+   ],
    "result": "42"
   },
   {
@@ -576,9 +1370,32 @@
    "group": "primary",
    "outcome": "10-year stroke or CHD points, with and without ECG",
    "paperUrl": "https://doi.org/10.5551/jat.48843",
-   "verification": "Every point equals 10 x the paper's coefficient (40/40); Table 4's probability bands as printed; R Jcvrisk gives the same band except at its SBP 139 / DBP 89 cut-point gap.",
-   "evidence": "C (+ partial B)",
+   "verification": "printed coefficients and probability table: points = 10 x beta, 40/40; Jcvrisk 0.1.3: same band 2,409/2,416 and 2,411/2,416.",
+   "evidence": "B (partial), C",
+   "strongest": false,
    "example": "from cvd_risk import suita_cvd\n\nsuita_cvd(age=55, sex=\"male\", sbp=135, dbp=85, bp_treated=0, hdl=45, smoker=1,\n          diabetes=0, proteinuria=0, ldl=150)",
+   "inputs": [
+    "age",
+    "sex",
+    "sbp",
+    "dbp",
+    "bp_treated",
+    "hdl",
+    "smoker",
+    "diabetes",
+    "proteinuria",
+    "ldl=None",
+    "non_hdl=None",
+    "af=None",
+    "lvh=None"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "Non-HDL cholesterol described as HDL subtracted from triglycerides; corrected to total cholesterol by the authors' 2021 erratum.",
+     "resolution": "Corrected definition used."
+    }
+   ],
    "result": "22"
   },
   {
@@ -592,9 +1409,34 @@
    "group": "primary",
    "outcome": "10-year first ASCVD event (CHD or atherothrombotic infarction), ages 40-84; equation and point score",
    "paperUrl": "https://doi.org/10.5551/jat.61960",
-   "verification": "The Japan Atherosclerosis Society's official 2022 app, run unmodified (3,920/3,920 patients; point score); points equal weight / 0.144 (18/18); R Jcvrisk (2,702/2,702); a web calculator of the JAS 2022 chart (79/80 cells).",
-   "evidence": "A (point score), B, C",
+   "verification": "Japan Atherosclerosis Society 2022 app: 3,920/3,920 shown risks, categories and reference risks (run unmodified); Jcvrisk 0.1.3: 2,702/2,702 within the test tolerance of 1e-12 (largest difference not recorded); printed point derivation and constants: points = weight / 0.144, 18/18; constants checked; Fig. 1 risk table departs from the stated formula.",
+   "evidence": "A (partial), B (partial), C",
+   "strongest": false,
    "example": "from cvd_risk import hisayama\n\nhisayama(age=60, sex=\"male\", sbp=140, diabetes=0, hdl=50, proteinuria=0, smoker=1,\n         exercise=0, ldl=130)",
+   "inputs": [
+    "age",
+    "sex",
+    "sbp",
+    "diabetes",
+    "hdl",
+    "proteinuria",
+    "smoker",
+    "exercise",
+    "ldl=None",
+    "non_hdl=None"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "The risk table does not follow the paper's own formula; it rises faster with points.",
+     "resolution": "The stated formula followed, as Jcvrisk and the JAS 2022 chart do."
+    },
+    {
+     "class": "reference",
+     "finding": "One chart cell shows 41.1% where the formula and the JAS app give 41.4%.",
+     "resolution": "Reported."
+    }
+   ],
    "result": "0.07546"
   },
   {
@@ -608,9 +1450,28 @@
    "group": "primary",
    "outcome": "10-year death from CHD, stroke or CVD, ages 40-79",
    "paperUrl": "https://doi.org/10.5551/jat.58958",
-   "verification": "Both worked examples reproduced; stroke and CVD equal to R Jcvrisk (2,416/2,416); its CHD function enters ln TC for ln TC/HDL (documented).",
-   "evidence": "C, B",
+   "verification": "Jcvrisk 0.1.3: stroke and CVD 2,416/2,416 within the test tolerance of 1e-12 (largest difference not recorded); its CHD function enters ln TC for ln TC/HDL; worked examples: 2/2 (sums and risks).",
+   "evidence": "B (partial), C",
+   "strongest": false,
    "example": "from cvd_risk import epoch_japan\n\nepoch_japan(age=60, sex=\"male\", sbp=140, smoker=1, diabetes=0, proteinuria=0,\n            total_chol=5.5, hdl_chol=1.3, outcome=\"chd\")",
+   "inputs": [
+    "age",
+    "sex",
+    "sbp",
+    "smoker",
+    "diabetes",
+    "proteinuria",
+    "total_chol=None",
+    "hdl_chol=None",
+    "outcome='cvd'"
+   ],
+   "discrepancies": [
+    {
+     "class": "reference",
+     "finding": "Enters the logarithm of total cholesterol where the model has the logarithm of the total to HDL cholesterol ratio.",
+     "resolution": "Reported."
+    }
+   ],
    "result": "0.009731"
   },
   {
@@ -624,9 +1485,38 @@
    "group": "primary",
    "outcome": "5- and 10-year stroke, AMI, stroke + AMI and CVD death, with and without AF; points (risk via jals_risk)",
    "paperUrl": "https://doi.org/10.1038/s41440-019-0220-z",
-   "verification": "Points equal 10 x log2 of the printed rate ratios (174/176, 2 at a rounding edge); risk table recovered from Table 6 (257/260 five-year values, the rest within 0.01); R Jcvrisk equals the supplement's ACC/AHA variant on 3,000 patients.",
-   "evidence": "C, B",
+   "verification": "printed rate ratios and risk table: points = 10 x log2 IRR 174/176; Table 6 257/260 five-year and 235/260 ten-year values, rest within 0.01; Jcvrisk 0.1.3: equals the supplement variant for 3,000/3,000 with its blood-pressure rule; departs from the main text.",
+   "evidence": "B (partial), C",
+   "strongest": false,
    "example": "from cvd_risk import jals\n\njals(age=75, sex=\"male\", sbp=165, dbp=85, bp_treated=0, smoker=0, diabetes=0,\n     outcome=\"stroke\", af=0)",
+   "inputs": [
+    "age",
+    "sex",
+    "sbp",
+    "dbp",
+    "bp_treated",
+    "smoker",
+    "diabetes",
+    "outcome",
+    "af=None",
+    "hdl=None",
+    "non_hdl=None",
+    "bmi=None",
+    "egfr=None",
+    "variant='jsh2014'"
+   ],
+   "discrepancies": [
+    {
+     "class": "ambiguity",
+     "finding": "When systolic and diastolic pressure fall in different rows, the supplement's 'and/or' rows and the main text's 'whichever was greater' allow different readings; Jcvrisk takes the first matching row from the bottom.",
+     "resolution": "'Whichever was greater' applied; asked of the authors."
+    },
+    {
+     "class": "publication",
+     "finding": "The risk tables of the main text and the supplement differ in 172 of 260 cells, and the paper does not say which is current.",
+     "resolution": "Both variants offered."
+    }
+   ],
    "result": "25"
   },
   {
@@ -640,11 +1530,379 @@
    "group": "primary",
    "outcome": "10-year fatal and non-fatal CVD risk band, with and without cholesterol",
    "paperUrl": "https://pubmed.ncbi.nlm.nih.gov/?term=Mendis+WHO+ISH+risk+prediction+charts+2007",
-   "verification": "Every cell of the guideline's two printed charts (768/768) and R whoishRisk (3 transcription errors in it corrected).",
-   "evidence": "A, B",
+   "verification": "WHO's charts for the 14 subregions: 10,752/10,752 cells (14 subregions, with and without cholesterol); guideline's 2 printed charts: 765/768 cells (SEAR-D, EMR-B); the 3 others differ from WHO's regional charts for SEAR-D; SEAR pocket guideline's 4 charts: 1,536/1,536 cells (SEAR-B, SEAR-D); AFRO pocket guideline's 4 charts: 1,536/1,536 cells (AFR-D, AFR-E); whoishRisk 1.0: R function run unmodified: 20,000/20,000 patients; 10,752/10,752 table cells.",
+   "evidence": "B, C",
+   "strongest": true,
    "example": "from cvd_risk import who_ish\n\nwho_ish(age=60, sex=\"male\", smoker=1, sbp=150, diabetes=0, region=\"eur_a\", total_chol=6.0)",
+   "inputs": [
+    "age",
+    "sex",
+    "smoker",
+    "sbp",
+    "diabetes",
+    "region",
+    "total_chol=None"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "The guideline's sample chart for SEAR-D differs in three cells from WHO's regional charts for SEAR-D (the SEAR pocket guidelines and the charts for the 14 subregions), which agree with each other.",
+     "resolution": "The regional charts followed."
+    }
+   ],
    "result": "1"
+  },
+  {
+   "slug": "atria_stroke",
+   "report": "https://github.com/m-aljasem/PyCVDRisk/blob/HEAD/reference/atria/REPORT.md",
+   "name": "ATRIA stroke",
+   "fullName": "ATRIA stroke risk score (atrial fibrillation)",
+   "year": "2013",
+   "region": "United States (California)",
+   "photo": "stroke_ct",
+   "group": "conditions",
+   "outcome": "Thromboembolism in atrial fibrillation off warfarin, points 0-15",
+   "paperUrl": "https://doi.org/10.1161/jaha.113.000250",
+   "verification": "published point table: age points at every band edge; ranges 0-12 and 7-15 over 2,560 combinations.",
+   "evidence": "C",
+   "strongest": false,
+   "example": "from cvd_risk import atria_stroke\n\natria_stroke(age=78, sex=\"female\", prior_stroke=0, diabetes=1, heart_failure=0, hypertension=1,\n             proteinuria=0, egfr_lt45_or_esrd=0)",
+   "inputs": [
+    "age",
+    "sex",
+    "prior_stroke",
+    "diabetes",
+    "heart_failure",
+    "hypertension",
+    "proteinuria",
+    "egfr_lt45_or_esrd"
+   ],
+   "discrepancies": [],
+   "result": "8"
+  },
+  {
+   "slug": "atria_bleeding",
+   "report": "https://github.com/m-aljasem/PyCVDRisk/blob/HEAD/reference/atria/REPORT.md",
+   "name": "ATRIA bleeding",
+   "fullName": "ATRIA bleeding risk score",
+   "year": "2011",
+   "region": "United States (California)",
+   "photo": "warfarin",
+   "group": "conditions",
+   "outcome": "Major haemorrhage on warfarin, points 0-10",
+   "paperUrl": "https://doi.org/10.1016/j.jacc.2011.03.031",
+   "verification": "published point table: 32/32 combinations; range 0-10.",
+   "evidence": "C",
+   "strongest": false,
+   "example": "from cvd_risk import atria_bleeding\n\natria_bleeding(age=78, anemia=1, severe_renal=0, prior_hemorrhage=0, hypertension=1)",
+   "inputs": [
+    "age",
+    "anemia",
+    "severe_renal",
+    "prior_hemorrhage",
+    "hypertension"
+   ],
+   "discrepancies": [],
+   "result": "6"
+  },
+  {
+   "slug": "orbit",
+   "report": "https://github.com/m-aljasem/PyCVDRisk/blob/HEAD/reference/orbit/REPORT.md",
+   "name": "ORBIT",
+   "fullName": "ORBIT bleeding risk score",
+   "year": "2015",
+   "region": "United States",
+   "photo": "warfarin",
+   "group": "conditions",
+   "outcome": "Major bleeding on oral anticoagulation, points 0-7",
+   "paperUrl": "https://doi.org/10.1093/eurheartj/ehv476",
+   "verification": "published point table: 32/32 combinations; totals 0-7.",
+   "evidence": "C",
+   "strongest": false,
+   "example": "from cvd_risk import orbit\n\norbit(age=78, reduced_hemoglobin=1, bleeding_history=0, egfr_lt60=1, antiplatelet=0)",
+   "inputs": [
+    "age",
+    "reduced_hemoglobin",
+    "bleeding_history",
+    "egfr_lt60",
+    "antiplatelet"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "(1) The haemoglobin thresholds are printed in mg/dL (<13 mg/dL for men, <12 mg/dL for women) where g/dL is meant. (2) The Results give the eGFR threshold in mg/dL/1.73 m2; Table 2's footnote has mL/min/1.73 m2.",
+     "resolution": "g/dL and mL/min/1.73 m2 read; the function takes the items as yes or no."
+    },
+    {
+     "class": "ambiguity",
+     "finding": "Older age is \"75 years or older\" in the Results and \"older than 74\" in the footnotes.",
+     "resolution": "From 75."
+    }
+   ],
+   "result": "4"
+  },
+  {
+   "slug": "crusade",
+   "report": "https://github.com/m-aljasem/PyCVDRisk/blob/HEAD/reference/crusade/REPORT.md",
+   "name": "CRUSADE",
+   "fullName": "CRUSADE bleeding score (NSTEMI)",
+   "year": "2009",
+   "region": "United States",
+   "photo": "blood_bag",
+   "group": "acute",
+   "outcome": "In-hospital major bleeding in non-ST-elevation myocardial infarction, points 1-100",
+   "paperUrl": "https://doi.org/10.1161/circulationaha.108.828541",
+   "verification": "published point table: every band edge of Table 4.",
+   "evidence": "C",
+   "strongest": false,
+   "example": "from cvd_risk import crusade\n\ncrusade(hematocrit=36, crcl=60, heart_rate=90, sex=\"female\", heart_failure=0,\n        vascular_disease=1, diabetes=1, sbp=110)",
+   "inputs": [
+    "hematocrit",
+    "crcl",
+    "heart_rate",
+    "sex",
+    "heart_failure",
+    "vascular_disease",
+    "diabetes",
+    "sbp"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "The abstract gives a range of 1 to 100 points; Table 4 sums to at most 96.",
+     "resolution": "Table 4 followed."
+    },
+    {
+     "class": "ambiguity",
+     "finding": "The printed bands leave gaps between their values (haematocrit 33.9 to 34, heart rate 70 to 71, systolic pressure 90 to 91).",
+     "resolution": "Half-open intervals."
+    }
+   ],
+   "result": "59"
+  },
+  {
+   "slug": "mesa_chd",
+   "report": "https://github.com/m-aljasem/PyCVDRisk/blob/HEAD/reference/mesa/REPORT.md",
+   "name": "MESA CHD",
+   "fullName": "MESA 10-year CHD risk, with and without coronary calcium",
+   "year": "2015",
+   "region": "United States (multi-ethnic)",
+   "photo": "coronary_calcium",
+   "group": "primary",
+   "outcome": "10-year coronary heart disease, ages 45-85, four ethnic groups, optional CAC score",
+   "paperUrl": "https://doi.org/10.1016/j.jacc.2015.08.035",
+   "verification": "published coefficients: formula re-derived from Table 2; binary terms equal their printed hazard ratios.",
+   "evidence": "C",
+   "strongest": false,
+   "example": "from cvd_risk import mesa_chd\n\nmesa_chd(age=60, sex=\"male\", race=\"white\", diabetes=0, smoker=0, total_chol=5.2, hdl_chol=1.3,\n         lipid_meds=0, sbp=130, bp_meds=0, family_history=0, cac=100)",
+   "inputs": [
+    "age",
+    "sex",
+    "race",
+    "diabetes",
+    "smoker",
+    "total_chol",
+    "hdl_chol",
+    "lipid_meds",
+    "sbp",
+    "bp_meds",
+    "family_history",
+    "cac=None"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "The labels of the total cholesterol, HDL cholesterol and lipid-lowering medication rows are shifted by one row.",
+     "resolution": "Values assigned by the printed hazard ratios; the journal's typeset table to be checked."
+    }
+   ],
+   "result": "0.07593"
+  },
+  {
+   "slug": "pce_revised",
+   "report": "https://github.com/m-aljasem/PyCVDRisk/blob/HEAD/reference/pce_revised/REPORT.md",
+   "name": "Revised PCE",
+   "fullName": "Revised Pooled Cohort Equations (Yadlowsky 2018)",
+   "year": "2018",
+   "region": "United States",
+   "photo": "us_flag",
+   "group": "primary",
+   "outcome": "10-year ASCVD in black and white adults, ages 40-79, re-estimated in six cohorts",
+   "paperUrl": "https://doi.org/10.7326/M17-3011",
+   "verification": "developers' calculator formula (app.R, commit b9520df): 5,000 patients, max rel diff 1.1e-15; corrected tables (Updated Tables.docx): Appendix Table worked examples 2/2; Table 2, 20/20 to the printed 0.1%.",
+   "evidence": "A, C",
+   "strongest": true,
+   "example": "from cvd_risk import pce_revised\n\npce_revised(age=55, sex=\"female\", race=\"african_american\", total_chol=5.5, hdl_chol=1.3,\n            sbp=140, bp_treated=1, smoker=0, diabetes=0)",
+   "inputs": [
+    "age",
+    "sex",
+    "race",
+    "total_chol",
+    "hdl_chol",
+    "sbp",
+    "bp_treated",
+    "smoker",
+    "diabetes"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "By the developers' account (repository README, 26 May 2019), a coding bug made the published intercept and race coefficients, and so Table 2, the Appendix Table and Figure 4, inaccurate; the corrected tables are in the repository, not in the journal.",
+     "resolution": "The developers' corrected tables followed."
+    },
+    {
+     "class": "ambiguity",
+     "finding": "No input ranges and no rule for races other than black and white.",
+     "resolution": "Ages 40-79; other races give no value."
+    },
+    {
+     "class": "publication",
+     "finding": "For example 4 as black, Table 2 gives a 2013 PCE risk of 13.2% and the repository's file 13.3%.",
+     "resolution": "Recorded; not used."
+    },
+    {
+     "class": "reference",
+     "finding": "(1) Uses intercepts of -12.82311 (women) and -11.67998 (men) and race coefficients of 0.43244 and 0.482835, not the corrected ones. (2) Returns no value for ages 79.01 to 79.99 or SBP above 180 mmHg.",
+     "resolution": "The corrected tables followed; with the four constants substituted, its output is reproduced to 1.1e-15."
+    },
+    {
+     "class": "reference",
+     "finding": "Uses the same uncorrected intercepts and race coefficients as preventr.",
+     "resolution": "The corrected tables followed; with the four constants substituted, its output is reproduced exactly."
+    }
+   ],
+   "result": "0.06869"
+  },
+  {
+   "slug": "globorisk_lac",
+   "report": "https://github.com/m-aljasem/PyCVDRisk/blob/HEAD/reference/globorisk/REPORT_LAC.md",
+   "name": "Globorisk-LAC",
+   "fullName": "Globorisk recalibrated for Latin America and the Caribbean",
+   "year": "2022",
+   "region": "Latin America and the Caribbean, 31 countries",
+   "photo": "latin_america",
+   "group": "primary",
+   "outcome": "10-year fatal and non-fatal CVD, ages 40-74, laboratory and office versions",
+   "paperUrl": "https://doi.org/10.1016/j.lana.2022.100258",
+   "verification": "developers' R package, commit ea83370 (updated_lac = TRUE): 5,000 patients x 2 versions, max rel diff 3.4e-13; developers' R package 1.0.2 as released, commit af8322e (updated_lac = TRUE): lab 5,000/5,000; office agrees for men, departs for women (SBP-by-sex coefficient applied to sex x smoking; fixed in ea83370); published coefficients: Table 3, both models, each term; published worked example: range and median over 31 countries for a woman and a man, 6/6 to the printed per cent.",
+   "evidence": "A, C",
+   "strongest": true,
+   "example": "from cvd_risk import globorisk\n\ngloborisk(age=55, sex=\"female\", sbp=140, smoker=0, country=\"BRA\", year=2020,\n          total_chol=5.5, diabetes=0, lac=True)",
+   "inputs": [
+    "age",
+    "sex",
+    "sbp",
+    "smoker",
+    "country",
+    "year",
+    "total_chol=None",
+    "diabetes=None",
+    "bmi=None",
+    "version='lab'",
+    "horizon=10",
+    "lac=False"
+   ],
+   "discrepancies": [
+    {
+     "class": "reference",
+     "finding": "The office model multiplies the coefficient Table 3 gives for SBP by sex (0.0069) by sex and centred smoking instead of sex and centred SBP. The developers corrected this on 14 October 2026 (commit 887f1c4), without a new version number.",
+     "resolution": "Table 3 followed; it agrees with the corrected code for every patient, and the released term reproduces the release's output for every woman."
+    }
+   ],
+   "result": "0.03723"
+  },
+  {
+   "slug": "china_ascvd_flowchart",
+   "report": "https://github.com/m-aljasem/PyCVDRisk/blob/HEAD/reference/china_ascvd/REPORT.md",
+   "name": "China ASCVD flowchart",
+   "fullName": "Chinese guideline ASCVD risk flowchart (2023)",
+   "year": "2023",
+   "region": "China",
+   "photo": "china_flag",
+   "group": "primary",
+   "outcome": "ASCVD risk level (low to ultra-high) from the guideline flowchart, with lifetime-risk step",
+   "paperUrl": "https://doi.org/10.3389/fphar.2023.1190934",
+   "verification": "published flowchart: 21/21 chart cells at both column edges; direct criteria, lifetime step and secondary rule.",
+   "evidence": "C",
+   "strongest": false,
+   "example": "from cvd_risk import china_ascvd_flowchart\n\nchina_ascvd_flowchart(age=50, sex=\"male\", total_chol=5.8, ldl_chol=3.6, hdl_chol=0.9,\n                      hypertension=1, smoker=1, diabetes=0, ckd=0, sbp=145, dbp=90, bmi=27)",
+   "inputs": [
+    "age",
+    "sex",
+    "total_chol",
+    "ldl_chol",
+    "hdl_chol",
+    "hypertension",
+    "smoker",
+    "diabetes",
+    "ckd",
+    "sbp",
+    "dbp",
+    "bmi",
+    "ascvd=False",
+    "severe_events=0",
+    "high_risk_factors=0"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "The text applies the lifetime assessment to those over 55 years with a moderate 10-year risk; the figure and the key points to those under 55.",
+     "resolution": "Figure 1 followed."
+    },
+    {
+     "class": "ambiguity",
+     "finding": "(1) Each cholesterol column is defined by TC or LDL-C; the figure does not say which governs when they fall in different columns, and has no column for TC below 3.1 with LDL-C below 1.8 mmol/L. (2) The caption defining the chart's risk factors is garbled (\"love HDL-C\", \"age >45,155 years\") and gives no threshold for low HDL-C. (3) The first high-risk factor for secondary prevention is printed as LDL-C at most 1.8 mmol/L with recurrence of severe ASCVD events.",
+     "resolution": "(1) The higher column; values below both ranges in the first column. (2) HDL-C below 1.0 mmol/L, as in the figure's lifetime step; age 45 or over for men and 55 or over for women. (3) Count left to the caller; the list quoted as printed."
+    }
+   ],
+   "result": "2"
+  },
+  {
+   "slug": "sg_frs_2023",
+   "report": "https://github.com/m-aljasem/PyCVDRisk/blob/HEAD/reference/sg_frs/REPORT.md",
+   "name": "SG-FRS-2023",
+   "fullName": "Singapore-modified Framingham Risk Score 2023",
+   "year": "2023",
+   "region": "Singapore",
+   "photo": "singapore_flag",
+   "group": "primary",
+   "outcome": "10-year CHD in Chinese, Malay and Indian adults, ages 20-79; equation and point score",
+   "paperUrl": "https://go.gov.sg/acg-sgfrs-2023",
+   "verification": "published coefficients and survival: Equation 2 re-derived from Table 2 for 576 profiles; published point sheets: cells of Tables A1 and A3; ethnic hazard ratios of Tables A2 and A4 at 48/48 cells within rounding.",
+   "evidence": "C",
+   "strongest": false,
+   "example": "from cvd_risk import sg_frs_2023\n\nsg_frs_2023(age=55, sex=\"male\", ethnicity=\"malay\", total_chol=5.5, hdl_chol=1.2, sbp=140,\n            bp_treated=0, smoker=1)",
+   "inputs": [
+    "age",
+    "sex",
+    "ethnicity",
+    "total_chol",
+    "hdl_chol",
+    "sbp",
+    "bp_treated",
+    "smoker"
+   ],
+   "discrepancies": [
+    {
+     "class": "publication",
+     "finding": "The point sheets reach 21 points for men and 28 for women, but the points-to-risk sheets end at 20 (Table A2) and 27 (Table A4).",
+     "resolution": "Points returned as summed; the equation gives the risk."
+    },
+    {
+     "class": "ambiguity",
+     "finding": "(1) Table 2 gives no units for the means (they are ln mg/dL values) and no conversion factor. (2) The treatment term is printed as \"Hypertension treatment if SBP>120\". (3) The cholesterol bands of the point sheets have gaps in mmol/L (5.1 to 5.2, 7.2 to 7.3, HDL 1.5 to 1.6) beside contiguous mg/dL bands.",
+     "resolution": "(1) mmol/L converted with the package's factor. (2) Treated x (SBP > 120). (3) The mg/dL bands."
+    }
+   ],
+   "result": "0.1308"
   }
  ],
+ "counts": {
+  "scores": 49,
+  "models": 92,
+  "strongest": 23,
+  "executable_comparisons": 72,
+  "fixed_comparisons": 57
+ },
  "version": "2.0.1"
 }

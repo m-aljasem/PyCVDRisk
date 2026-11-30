@@ -1,0 +1,446 @@
+[
+ {
+  "score": "prevent",
+  "class": "publication",
+  "finding": "The labels of the two glycated haemoglobin coefficients are exchanged; corrected by the developers in 2026.",
+  "resolution": "Corrected coefficients used."
+ },
+ {
+  "score": "prevent",
+  "class": "publication",
+  "finding": "HDL cholesterol is labelled per 1 mmol/L, but the term is (HDL - 1.3)/0.3.",
+  "resolution": "0.3 used."
+ },
+ {
+  "score": "prevent",
+  "class": "reference",
+  "finding": "Returns missing for ages 79.01 to 79.99 and applies narrower eGFR, HbA1c and BMI ranges than the source.",
+  "resolution": "The source's ranges used."
+ },
+ {
+  "score": "prevent",
+  "class": "reference",
+  "finding": "Accepts eGFR from 15 to 140 and BMI from 18.5 to 39.9, where the source allows eGFR up to 150 and BMI below 40.",
+  "resolution": "The source's ranges used; the comparison stays within the calculator's."
+ },
+ {
+  "score": "life-cvd2",
+  "class": "publication",
+  "finding": "The row for age 65-69 and systolic blood pressure 100-119 mmHg is computed at age 62, the midpoint of the 60-64 band, in all 16 charts.",
+  "resolution": "Reported; the model is unaffected."
+ },
+ {
+  "score": "dial2",
+  "class": "publication",
+  "finding": "Example B is drawn with eGFR 90, not the 70 stated in the caption and the text.",
+  "resolution": "Reported."
+ },
+ {
+  "score": "score",
+  "class": "publication",
+  "finding": "Two cells lie outside the range any admissible coefficient gives; one (printed 16) is probably a typing error for 18 or 19.",
+  "resolution": "Reported."
+ },
+ {
+  "score": "score",
+  "class": "reference",
+  "finding": "Returns a missing value for every input, and always adds the smoking coefficient.",
+  "resolution": "Not used as a reference."
+ },
+ {
+  "score": "score",
+  "class": "ours",
+  "finding": "Used coefficients that appear nowhere in the paper.",
+  "resolution": "Re-implemented from the paper in version 2."
+ },
+ {
+  "score": "regicor",
+  "class": "publication",
+  "finding": "The panel for ages 65-74 repeats the 55-64 panel cell for cell; the paper does not say why.",
+  "resolution": "Reported."
+ },
+ {
+  "score": "regicor",
+  "class": "publication",
+  "finding": "The intermediate step 4.496 - 3.489 is printed as 0.986; it is 1.007.",
+  "resolution": "Reported."
+ },
+ {
+  "score": "regicor",
+  "class": "ours",
+  "finding": "Implemented a different REGICOR publication, with coefficients printed to two decimals, which reproduced about half of the official chart cells.",
+  "resolution": "Replaced by the function of the official charts."
+ },
+ {
+  "score": "assign",
+  "class": "publication",
+  "finding": "The men's total cholesterol coefficient is printed 0.2286 in the mean term, against 0.22286 elsewhere and in the calculator.",
+  "resolution": "0.22286 used, as in the calculator."
+ },
+ {
+  "score": "assign",
+  "class": "publication",
+  "finding": "The cigarettes term is printed twice in the linear predictor.",
+  "resolution": "Term used once, as in the 2007 appendix and the developers' offline code."
+ },
+ {
+  "score": "cuore",
+  "class": "publication",
+  "finding": "The men's HDL cholesterol hazard ratios are printed 1.60 and 0.60; the coefficient gives 1.20 and 0.83.",
+  "resolution": "Coefficient used."
+ },
+ {
+  "score": "cuore",
+  "class": "reference",
+  "finding": "Rounds the mean of the two blood pressure readings half to even, which neither the page nor the paper states.",
+  "resolution": "Reproduced in the comparison, not in the package."
+ },
+ {
+  "score": "china-par",
+  "class": "publication",
+  "finding": "(1) Coefficients printed to two decimals and baseline survival to 0.97 and 0.99 do not reproduce the developers' calculator. (2) Five of eight risks in Table 2 differ from the developers' calculator by 0.1 to 0.3 points. (3) The women's worked example enters diabetes as absent although it is stated as present.",
+  "resolution": "(1) Full-precision coefficients recovered from the calculator. (2) Reported. (3) Reported."
+ },
+ {
+  "score": "smart2",
+  "class": "publication",
+  "finding": "(1) The systolic blood pressure coefficient carries no unit; it applies per 10 mmHg, as the article's Table 2 states. (2) A constant of 0.211 needed to reproduce the calculator is missing from the linear predictor.",
+  "resolution": "(1) Per 10 mmHg used; tested on held-out patients. (2) Recovered from the calculator and tested on held-out patients."
+ },
+ {
+  "score": "score2-diabetes",
+  "class": "publication",
+  "finding": "One of eight worked-example risks is printed 7.9%; the model and RiskScorescvd give 7.6%.",
+  "resolution": "Reported."
+ },
+ {
+  "score": "score2-ckd",
+  "class": "publication",
+  "finding": "(1) The stated SCORE2 risk of 1.96% cannot be reproduced from the stated inputs in any region (2.48% in the low-risk region). (2) The example's expected-ACR line subtracts the eGFR below 60 term (-0.4057), which the equation adds.",
+  "resolution": "The equation followed."
+ },
+ {
+  "score": "score2-ckd",
+  "class": "reference",
+  "finding": "Applies the SCORE2 dipstick coefficients to SCORE2-OP, which has its own.",
+  "resolution": "Reported; the comparison substitutes the package's values to show this is the only difference."
+ },
+ {
+  "score": "score2-ckd",
+  "class": "reference",
+  "finding": "Omits the SCORE2-OP eGFR of 90 or more segment and its age interaction, which the supplement's equation includes.",
+  "resolution": "The published equation followed; which version the developers intend is open."
+ },
+ {
+  "score": "hisayama",
+  "class": "publication",
+  "finding": "The risk table does not follow the paper's own formula; it rises faster with points.",
+  "resolution": "The stated formula followed, as Jcvrisk and the JAS 2022 chart do."
+ },
+ {
+  "score": "hisayama",
+  "class": "reference",
+  "finding": "One chart cell shows 41.1% where the formula and the JAS app give 41.4%.",
+  "resolution": "Reported."
+ },
+ {
+  "score": "epoch-japan",
+  "class": "reference",
+  "finding": "Enters the logarithm of total cholesterol where the model has the logarithm of the total to HDL cholesterol ratio.",
+  "resolution": "Reported."
+ },
+ {
+  "score": "jals",
+  "class": "ambiguity",
+  "finding": "When systolic and diastolic pressure fall in different rows, the supplement's 'and/or' rows and the main text's 'whichever was greater' allow different readings; Jcvrisk takes the first matching row from the bottom.",
+  "resolution": "'Whichever was greater' applied; asked of the authors."
+ },
+ {
+  "score": "jals",
+  "class": "publication",
+  "finding": "The risk tables of the main text and the supplement differ in 172 of 260 cells, and the paper does not say which is current.",
+  "resolution": "Both variants offered."
+ },
+ {
+  "score": "suita",
+  "class": "publication",
+  "finding": "(1) Two point values depart from ten times their coefficients: HDL of 60 mg/dL or more, -5 against -4; CKD stage 4-5, 15 against 13. (2) The first age band is labelled 36-45, but its 30 points are computed at 39.5, the midpoint of 35-44. (3) Band edges leave values uncovered: HDL cholesterol of 35 mg/dL and total cholesterol of 280 mg/dL.",
+  "resolution": "(1) The sheet's points used as printed. (2) The printed labels followed. (3) Uncovered values placed in the higher band."
+ },
+ {
+  "score": "suita-cvd",
+  "class": "publication",
+  "finding": "Non-HDL cholesterol described as HDL subtracted from triglycerides; corrected to total cholesterol by the authors' 2021 erratum.",
+  "resolution": "Corrected definition used."
+ },
+ {
+  "score": "predict",
+  "class": "reference",
+  "finding": "Clamps ages above 79 to 80; tests body-mass index, HbA1c, creatinine and blood pressure bands with integer membership, so non-integer values between bands get the reference category; reads 'M' and 'Male' as female in two models; in the type 2 diabetes model, can assign other rows' albumin-to-creatinine ratio in mixed-sex batches; scores missing binary inputs as 0.",
+  "resolution": "Gap-free bands, case-insensitive sex, per-row ratio and missing results for missing inputs."
+ },
+ {
+  "score": "smart-reach",
+  "class": "reference",
+  "finding": "Life expectancy misplaced whenever the yearly risks sum to more than 1 at some age, because the spreadsheet counts rows with negative survival as if survival were above one half.",
+  "resolution": "The first crossing of one half used; the calculator's rule reproduces its output for all 600."
+ },
+ {
+  "score": "globorisk",
+  "class": "reference",
+  "finding": "Returns values for ages above 80 when the horizon is short, although it warns that they will be missing.",
+  "resolution": "Missing from age 81, as documented."
+ },
+ {
+  "score": "who2019",
+  "class": "ours",
+  "finding": "Validated WHO 2019 against whoishRisk, an implementation of the different 2007 WHO/ISH model.",
+  "resolution": "Compared with WHORiskCalculator in version 2."
+ },
+ {
+  "score": "who-ish",
+  "class": "publication",
+  "finding": "The guideline's sample chart for SEAR-D differs in three cells from WHO's regional charts for SEAR-D (the SEAR pocket guidelines and the charts for the 14 subregions), which agree with each other.",
+  "resolution": "The regional charts followed."
+ },
+ {
+  "score": "pce",
+  "class": "reference",
+  "finding": "Returns missing for ages 79.01 to 79.99 and floors risks below 1% at 1%.",
+  "resolution": "Those ages left out and the floor removed before comparison; the guideline followed."
+ },
+ {
+  "score": "pce",
+  "class": "reference",
+  "finding": "Uses more decimals than the guideline prints for the baseline survivals, the means and the African American women's coefficients.",
+  "resolution": "The guideline's printed values used; agreement shown with its constants substituted."
+ },
+ {
+  "score": "pce",
+  "class": "reference",
+  "finding": "Uses more decimals than the guideline prints for the baseline survivals and the African American women's coefficients.",
+  "resolution": "The guideline's printed values used; agreement with the calculator shown with its constants substituted."
+ },
+ {
+  "score": "framingham",
+  "class": "reference",
+  "finding": "Returns missing for ages 74.01 to 74.99, floors risks below 1% at 1% and caps the BMI model at 30%.",
+  "resolution": "Excluded before comparison; the publication followed."
+ },
+ {
+  "score": "reynolds",
+  "class": "reference",
+  "finding": "The women's baseline survival is 0.989057; the paper prints 0.98634, which its own Table 6 requires.",
+  "resolution": "The printed value used."
+ },
+ {
+  "score": "reynolds",
+  "class": "reference",
+  "finding": "Uses 3.193 for the coefficient of log systolic pressure in women where the paper prints 3.137, and advises entering HbA1c 5.0 for women without diabetes.",
+  "resolution": "Reported; with 3.137 substituted, 978 of 978 equal."
+ },
+ {
+  "score": "reynolds",
+  "class": "ours",
+  "finding": "Coefficients did not match the published formula.",
+  "resolution": "Re-implemented from the papers in version 2."
+ },
+ {
+  "score": "edacs",
+  "class": "reference",
+  "finding": "Applies the item for known coronary disease or three or more risk factors at every age, not only from 18 to 50.",
+  "resolution": "Reported."
+ },
+ {
+  "score": "heart",
+  "class": "ambiguity",
+  "finding": "The developers' material disagrees with itself at three cut points: age 45 and troponin at 1 and 3 times the upper limit.",
+  "resolution": "The rules stated in both papers used."
+ },
+ {
+  "score": "procam",
+  "class": "reference",
+  "finding": "Weights male sex 4 points where Table 6 prints 6, and its points-to-risk table rises above Table 7 from 55 points.",
+  "resolution": "The published tables followed."
+ },
+ {
+  "score": "procam",
+  "class": "ambiguity",
+  "finding": "Each row prints its first category as '< n' and the next as starting at n+1, so the value n belongs to no category; one row does not tile.",
+  "resolution": "'<' read as '≤'."
+ },
+ {
+  "score": "grace",
+  "class": "ambiguity",
+  "finding": "Both worked examples place a value on a band's printed lower edge in the band below, which the printed table does not.",
+  "resolution": "The printed table followed, as the developers confirmed."
+ },
+ {
+  "score": "grace",
+  "class": "reference",
+  "finding": "The in-hospital death result uses a revised nomogram with other points than Figure 4.",
+  "resolution": "Figure 4 kept, as confirmed by its authors."
+ },
+ {
+  "score": "grace2",
+  "class": "reference",
+  "finding": "(1) Evaluates the spline models at one value per band of heart rate, blood pressure and creatinine, although the paper says version 2.0 uses the model estimates directly. (2) Its 3-year death blood pressure values fit no spline and, below 130 mmHg, not the hazard ratio printed in Table 2. (3) Its 6-month death result (the 2006 admission-to-6-month nomogram, not a GRACE 2.0 model) uses the in-hospital nomogram's heart-rate value for 150-199 beats per minute.",
+  "resolution": "(1) Continuous inputs; equal to the calculator at its band values. (2) The calculator's band values used, the only source for this term. (3) Reported; that nomogram is not implemented."
+ },
+ {
+  "score": "grace2",
+  "class": "reference",
+  "finding": "Computes the 2006 six-month death points, not the GRACE 2.0 models.",
+  "resolution": "Reported."
+ },
+ {
+  "score": "dial2",
+  "class": "ours",
+  "finding": "For two patients the recorded value was the previous patient's life expectancy.",
+  "resolution": ""
+ },
+ {
+  "score": "timi",
+  "class": "ours",
+  "finding": "In the first pass one combination was read before the page had updated.",
+  "resolution": "Second pass used."
+ },
+ {
+  "score": "pce",
+  "class": "reference",
+  "finding": "Applies the equations for white people to African American patients, with the 2013 spreadsheet's extra-decimal constants.",
+  "resolution": "Not counted as agreeing; agreement to 1.1e-13 shown with both changes substituted."
+ },
+ {
+  "score": "pce",
+  "class": "reference",
+  "finding": "The coefficient of ln age x ln treated systolic blood pressure for African American women is +6.4321 instead of -6.4321.",
+  "resolution": "Not counted as agreeing; agreement to 8.5e-14 shown with the sign reversed and the ACC calculator's constants."
+ },
+ {
+  "score": "pce",
+  "class": "reference",
+  "finding": "Uses the 2013 spreadsheet's extra-decimal constants (those of PooledCohort) and returns missing for ages 79.01 to 79.99.",
+  "resolution": "Agreement shown with its constants substituted."
+ },
+ {
+  "score": "pce",
+  "class": "reference",
+  "finding": "A port of the Cerner code: the 2013 spreadsheet's extra-decimal constants; returns missing for ages 79.01 to 79.99.",
+  "resolution": "Agreement shown with its constants substituted."
+ },
+ {
+  "score": "score2",
+  "class": "reference",
+  "finding": "Leaves out diabetes and its interaction with age.",
+  "resolution": "Counted for people without diabetes only; agreement shown with diabetes set to 0."
+ },
+ {
+  "score": "score2-op",
+  "class": "reference",
+  "finding": "Leaves out diabetes, does not subtract the mean linear predictor, and uses three coefficients for men that differ from the publication (total cholesterol 0.0851, HDL -0.3380, age x total cholesterol -0.0073).",
+  "resolution": "Not counted as agreeing; agreement shown with the three changes substituted."
+ },
+ {
+  "score": "smart-reach",
+  "class": "reference",
+  "finding": "Computes the 10-year risk without competing death from other causes and the life expectancy as a mean, where the authors' calculator uses the cumulative incidence and the median; uses the supplement's 4-decimal coefficients.",
+  "resolution": "Not counted as agreeing; agreement to 1.4e-15 shown with its rules and coefficients substituted."
+ },
+ {
+  "score": "framingham",
+  "class": "reference",
+  "finding": "Does not import with pydantic 2, which its requirements allow, and rejects age 30.",
+  "resolution": "Run with pydantic 1.10.21; age 30 left out of the comparison."
+ },
+ {
+  "score": "crusade",
+  "class": "publication",
+  "finding": "The abstract gives a range of 1 to 100 points; Table 4 sums to at most 96.",
+  "resolution": "Table 4 followed."
+ },
+ {
+  "score": "crusade",
+  "class": "ambiguity",
+  "finding": "The printed bands leave gaps between their values (haematocrit 33.9 to 34, heart rate 70 to 71, systolic pressure 90 to 91).",
+  "resolution": "Half-open intervals."
+ },
+ {
+  "score": "mesa_chd",
+  "class": "publication",
+  "finding": "The labels of the total cholesterol, HDL cholesterol and lipid-lowering medication rows are shifted by one row.",
+  "resolution": "Values assigned by the printed hazard ratios; the journal's typeset table to be checked."
+ },
+ {
+  "score": "sg_frs_2023",
+  "class": "publication",
+  "finding": "The point sheets reach 21 points for men and 28 for women, but the points-to-risk sheets end at 20 (Table A2) and 27 (Table A4).",
+  "resolution": "Points returned as summed; the equation gives the risk."
+ },
+ {
+  "score": "sg_frs_2023",
+  "class": "ambiguity",
+  "finding": "(1) Table 2 gives no units for the means (they are ln mg/dL values) and no conversion factor. (2) The treatment term is printed as \"Hypertension treatment if SBP>120\". (3) The cholesterol bands of the point sheets have gaps in mmol/L (5.1 to 5.2, 7.2 to 7.3, HDL 1.5 to 1.6) beside contiguous mg/dL bands.",
+  "resolution": "(1) mmol/L converted with the package's factor. (2) Treated x (SBP > 120). (3) The mg/dL bands."
+ },
+ {
+  "score": "pce_revised",
+  "class": "publication",
+  "finding": "By the developers' account (repository README, 26 May 2019), a coding bug made the published intercept and race coefficients, and so Table 2, the Appendix Table and Figure 4, inaccurate; the corrected tables are in the repository, not in the journal.",
+  "resolution": "The developers' corrected tables followed."
+ },
+ {
+  "score": "pce_revised",
+  "class": "ambiguity",
+  "finding": "No input ranges and no rule for races other than black and white.",
+  "resolution": "Ages 40-79; other races give no value."
+ },
+ {
+  "score": "pce_revised",
+  "class": "publication",
+  "finding": "For example 4 as black, Table 2 gives a 2013 PCE risk of 13.2% and the repository's file 13.3%.",
+  "resolution": "Recorded; not used."
+ },
+ {
+  "score": "pce_revised",
+  "class": "reference",
+  "finding": "(1) Uses intercepts of -12.82311 (women) and -11.67998 (men) and race coefficients of 0.43244 and 0.482835, not the corrected ones. (2) Returns no value for ages 79.01 to 79.99 or SBP above 180 mmHg.",
+  "resolution": "The corrected tables followed; with the four constants substituted, its output is reproduced to 1.1e-15."
+ },
+ {
+  "score": "pce_revised",
+  "class": "reference",
+  "finding": "Uses the same uncorrected intercepts and race coefficients as preventr.",
+  "resolution": "The corrected tables followed; with the four constants substituted, its output is reproduced exactly."
+ },
+ {
+  "score": "orbit",
+  "class": "publication",
+  "finding": "(1) The haemoglobin thresholds are printed in mg/dL (<13 mg/dL for men, <12 mg/dL for women) where g/dL is meant. (2) The Results give the eGFR threshold in mg/dL/1.73 m2; Table 2's footnote has mL/min/1.73 m2.",
+  "resolution": "g/dL and mL/min/1.73 m2 read; the function takes the items as yes or no."
+ },
+ {
+  "score": "orbit",
+  "class": "ambiguity",
+  "finding": "Older age is \"75 years or older\" in the Results and \"older than 74\" in the footnotes.",
+  "resolution": "From 75."
+ },
+ {
+  "score": "globorisk_lac",
+  "class": "reference",
+  "finding": "The office model multiplies the coefficient Table 3 gives for SBP by sex (0.0069) by sex and centred smoking instead of sex and centred SBP. The developers corrected this on 14 October 2026 (commit 887f1c4), without a new version number.",
+  "resolution": "Table 3 followed; it agrees with the corrected code for every patient, and the released term reproduces the release's output for every woman."
+ },
+ {
+  "score": "china_ascvd_flowchart",
+  "class": "publication",
+  "finding": "The text applies the lifetime assessment to those over 55 years with a moderate 10-year risk; the figure and the key points to those under 55.",
+  "resolution": "Figure 1 followed."
+ },
+ {
+  "score": "china_ascvd_flowchart",
+  "class": "ambiguity",
+  "finding": "(1) Each cholesterol column is defined by TC or LDL-C; the figure does not say which governs when they fall in different columns, and has no column for TC below 3.1 with LDL-C below 1.8 mmol/L. (2) The caption defining the chart's risk factors is garbled (\"love HDL-C\", \"age >45,155 years\") and gives no threshold for low HDL-C. (3) The first high-risk factor for secondary prevention is printed as LDL-C at most 1.8 mmol/L with recurrence of severe ASCVD events.",
+  "resolution": "(1) The higher column; values below both ranges in the first column. (2) HDL-C below 1.0 mmol/L, as in the figure's lifetime step; age 45 or over for men and 55 or over for women. (3) Count left to the caller; the list quoted as printed."
+ }
+]

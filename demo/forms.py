@@ -376,3 +376,57 @@ FORMS: dict[str, list[Variant]] = {
                         output="band", labels=WHO_ISH_BANDS)
                 for label, extra in (("With cholesterol", (TC,)), ("Without cholesterol", ()))],
 }
+
+
+# Scores added in cvd-risk 2.1.0. The demo installs the latest release from PyPI; with an older one these
+# forms are left out and the demo shows the other scores.
+try:
+    from cvd_risk.china_ascvd.china_ascvd import LEVELS as CHINA_LEVELS
+    from cvd_risk.globorisk.coefficients import LAC_COUNTRIES
+    from cvd_risk.mesa.mesa import RACES as MESA_RACES
+    from cvd_risk.pce.revised import RACES as PCE_REVISED_RACES
+    from cvd_risk.sg_frs.sg_frs import ETHNICITIES as SG_ETHNICITIES
+except ImportError:
+    pass
+else:
+    FORMS.update({
+        "atria_stroke": [Variant("ATRIA stroke", cr.atria_stroke, (AGE(78), SEX, flag("prior_stroke", "Prior stroke"), DIABETES,
+                                 flag("heart_failure", "Heart failure"), flag("hypertension", "Hypertension"),
+                                 flag("proteinuria", "Proteinuria"),
+                                 flag("egfr_lt45_or_esrd", "eGFR < 45 mL/min/1.73m² or end-stage renal disease")),
+                                 output="points", max_points=15)],
+        "atria_bleeding": [Variant("ATRIA bleeding", cr.atria_bleeding, (AGE(78),
+                                   flag("anemia", "Anaemia (Hb < 13 g/dL men, < 12 g/dL women)"),
+                                   flag("severe_renal", "Severe renal disease (eGFR < 30 mL/min or dialysis)"),
+                                   flag("prior_hemorrhage", "Any prior haemorrhage"), flag("hypertension", "Hypertension")),
+                                   output="points", max_points=10)],
+        "orbit": [Variant("ORBIT", cr.orbit, (AGE(78), flag("reduced_hemoglobin", "Reduced haemoglobin or haematocrit, or anaemia"),
+                          flag("bleeding_history", "Bleeding history"), flag("egfr_lt60", "eGFR < 60 mL/min/1.73m²"),
+                          flag("antiplatelet", "Antiplatelet treatment")), output="points", max_points=7)],
+        "crusade": [Variant("CRUSADE", cr.crusade, (num("hematocrit", "Baseline haematocrit", 38, "%", 10, 70),
+                            num("crcl", "Creatinine clearance", 60, "mL/min", 1, 250), num("heart_rate", "Heart rate", 90, "bpm", 20, 250),
+                            SEX, flag("heart_failure", "Signs of heart failure at presentation"),
+                            flag("vascular_disease", "Prior vascular disease"), DIABETES, num("sbp", "Systolic blood pressure", 120, "mmHg", 50, 250)),
+                            output="points", max_points=100)],
+        "mesa_chd": [Variant(label, cr.mesa_chd, (AGE(60, 45, 85), SEX, choice("race", "Race/ethnicity", MESA_RACES), DIABETES,
+                             SMOKER, TC, HDL, flag("lipid_meds", "Lipid-lowering medication"), SBP,
+                             flag("bp_meds", "Blood-pressure medication"), flag("family_history", "Family history of heart attack")) + extra)
+                     for label, extra in (("With coronary calcium", (num("cac", "Coronary artery calcium", 100, "Agatston units", 0, 5000),)),
+                                          ("Without coronary calcium", ()))],
+        "pce_revised": [Variant("Revised PCE", cr.pce_revised, (AGE(55, 40, 79), SEX, choice("race", "Race", PCE_REVISED_RACES), TC, HDL,
+                                                               SBP, BP_TREATED, SMOKER, DIABETES))],
+        "globorisk_lac": [Variant(label, cr.globorisk, (AGE(55, 40, 74), SEX, SBP, SMOKER,
+                                  choice("country", "Country (ISO 3166 code)", LAC_COUNTRIES, "BRA"),
+                                  num("year", "Baseline year", 2020, "", 2000, 2020)) + extra,
+                                  fixed={"version": version, "lac": True})
+                          for label, version, extra in (("Laboratory", "lab", (TC, DIABETES)), ("Office (BMI)", "office", (BMI,)))],
+        "china_ascvd_flowchart": [Variant("China ASCVD flowchart", cr.china_ascvd_flowchart, (AGE(50), SEX, TC,
+                                          num("ldl_chol", "LDL cholesterol", 3.4, "mmol/L", 0.5, 15.0, 0.1), HDL,
+                                          flag("hypertension", "Hypertension"), SMOKER, DIABETES,
+                                          flag("ckd", "Chronic kidney disease (stage 3-5)"), SBP, DBP, BMI),
+                                          output="band", labels=CHINA_LEVELS)],
+        "sg_frs_2023": [Variant("Equation", cr.sg_frs_2023, (AGE(55, 20, 79), SEX, choice("ethnicity", "Ethnicity", SG_ETHNICITIES),
+                                                           TC, HDL, SBP, BP_TREATED, SMOKER)),
+                        Variant("Point score", cr.sg_frs_2023_points, (AGE(55, 20, 79), SEX, TC, HDL, SBP, BP_TREATED, SMOKER),
+                                output="points")],
+    })

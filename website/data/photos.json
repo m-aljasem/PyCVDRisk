@@ -270,5 +270,45 @@
   "license": "CC BY-SA 3.0",
   "artist": "Mj-bird",
   "caption": "The flag of Japan"
+ },
+ "china_flag": {
+  "file": "china_flag.jpg",
+  "title": "Flag of the People's Republic of China.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_People%27s_Republic_of_China.svg",
+  "license": "Public domain",
+  "artist": "Zeng Liansong",
+  "caption": "Flag of the People's Republic of China"
+ },
+ "singapore_flag": {
+  "file": "singapore_flag.jpg",
+  "title": "Flag of Singapore.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Singapore.svg",
+  "license": "Public domain",
+  "artist": "Government of Singapore; vector by Zscout370",
+  "caption": "Flag of Singapore"
+ },
+ "warfarin": {
+  "file": "warfarin.jpg",
+  "title": "Warfarintablets5-3-1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Warfarintablets5-3-1.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Gonegonegone at English Wikipedia",
+  "caption": "Warfarin tablets of 5, 3 and 1 mg"
+ },
+ "coronary_calcium": {
+  "file": "coronary_calcium.jpg",
+  "title": "CCTA Agatston-Score.png",
+  "page": "https://commons.wikimedia.org/wiki/File:CCTA_Agatston-Score.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "MBq",
+  "caption": "Coronary calcium on a cardiac CT scan (Agatston score), cropped"
+ },
+ "latin_america": {
+  "file": "latin_america.jpg",
+  "title": "South America - Blue Marble orthographic.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:South_America_-_Blue_Marble_orthographic.jpg",
+  "license": "Public domain",
+  "artist": "Reto Stöckli, NASA/GSFC (Blue Marble); projection by Dave Pape",
+  "caption": "South America from orbit (NASA Blue Marble)"
  }
 }

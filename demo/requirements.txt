@@ -1,2 +1,2 @@
-cvd-risk==2.0.1
+cvd-risk
 streamlit>=1.40

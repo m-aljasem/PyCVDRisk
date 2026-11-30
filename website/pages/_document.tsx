@@ -8,7 +8,7 @@ export default function Document() {
       <Head>
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/PyCVDRisk-Logo.png" />
-        <meta name="theme-color" content="#6366f1" />
+        <meta name="theme-color" content="#4F46E5" />
         <meta name="author" content="Mohamad AlJasem" />
         {/* Google Tag Manager (official install snippet) */}
         <script

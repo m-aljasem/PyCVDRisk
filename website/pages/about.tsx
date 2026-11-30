@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 import { models, referenceVerified } from '@/lib/models'
 import { REPO, REPO_FILE, CONTACT, SITE_URL, AUTHOR } from '@/lib/site'
 
-const verified = models.filter(m => referenceVerified(m.evidence)).length
+const verified = models.filter(m => referenceVerified(m)).length
 
 const contributions = [
   ['Report a discrepancy', 'If an output differs from a paper, a calculator or another implementation, open an issue with the inputs, both results and the source. Discrepancies are the most valuable contribution: each one either exposes an error or is documented in the verification report.'],
@@ -55,7 +55,8 @@ export default function About() {
                 PyCVDRisk addresses both problems. Every score is implemented from its original publication, every
                 coefficient cites its source, and every implementation is checked against that publication and, where
                 one exists, against an independent reference. Today {verified} of the {models.length} scores are
-                verified against an independent implementation and the rest line by line against their papers.
+                verified against the developers&apos; software, or an independent package and the developers&apos; material;
+                the rest against the developers&apos; published material alone, or in part.
               </p>
             </div>
           </section>

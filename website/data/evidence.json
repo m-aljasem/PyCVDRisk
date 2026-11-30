@@ -1,0 +1,247 @@
+{
+ "score2": {
+  "evidence": "B, C",
+  "strongest": true,
+  "verification": "ESC 2021 guideline charts: 1,532/1,536 chart cells within printed precision (1,529 exact); RiskScorescvd 0.3.1: 20,000 patients, max rel diff 5.56e-14; worked example: worked example reproduced; medikquantis (commit fde7c2d): with diabetes set to 0, 20,000 patients equal at its 0.1% rounding."
+ },
+ "score2-op": {
+  "evidence": "B, C",
+  "strongest": true,
+  "verification": "ESC 2021 guideline charts: 1,024/1,024 chart cells within printed precision (852 exact); RiskScorescvd 0.3.1: 20,000 patients, max rel diff 4.15e-15."
+ },
+ "score2-asia-pacific": {
+  "evidence": "B, C",
+  "strongest": true,
+  "verification": "developers' charts: 1,535/1,536 chart cells exact (1 print slip); RiskScorescvd 0.3.1: 20,000 patients, max rel diff 4.38e-14."
+ },
+ "score": {
+  "evidence": "C",
+  "strongest": false,
+  "verification": "official risk charts: 798/800 chart cells within printed precision (2 chart anomalies); printed Appendix A: 22/22 values."
+ },
+ "globorisk": {
+  "evidence": "A",
+  "strongest": true,
+  "verification": "developers' R package 1.0.2: 30,000 patients x 3 versions, max rel diff 1.8e-12."
+ },
+ "who2019": {
+  "evidence": "B, C",
+  "strongest": false,
+  "verification": "42 official charts: 44,100/44,100 chart cells exact; WHORiskCalculator 1.1.0: 30,000 patients, max rel diff 7.0e-14."
+ },
+ "who-ish": {
+  "evidence": "B, C",
+  "strongest": true,
+  "verification": "WHO's charts for the 14 subregions: 10,752/10,752 cells (14 subregions, with and without cholesterol); guideline's 2 printed charts: 765/768 cells (SEAR-D, EMR-B); the 3 others differ from WHO's regional charts for SEAR-D; SEAR pocket guideline's 4 charts: 1,536/1,536 cells (SEAR-B, SEAR-D); AFRO pocket guideline's 4 charts: 1,536/1,536 cells (AFR-D, AFR-E); whoishRisk 1.0: R function run unmodified: 20,000/20,000 patients; 10,752/10,752 table cells."
+ },
+ "prevent": {
+  "evidence": "A (partial), B, C",
+  "strongest": true,
+  "verification": "AHA online calculator: 189/189 displayed risks (34 patients); developers' worked examples: 100/100 printed values; preventr 0.12.2: 5,000 patients x 10 equations, max rel diff 6.3e-13 (preventr NA for ages 79.01-79.99); PREVENT calculator (Interconnected Systems, commit 583178e): 6 outputs for 5,000 patients, max rel diff 1.4e-13."
+ },
+ "pce": {
+  "evidence": "B, C",
+  "strongest": true,
+  "verification": "guideline worked values: 46/46 Table A values; worked example 3/4 at printed precision (guideline truncates an intermediate sum); CVrisk 1.2.1: 19,599 patients, max rel diff 2.2e-13; ascvdcalc 1.0.5: 20,000/20,000 equal at its 2 significant digits; medikquantis (commit fde7c2d): 20,000/20,000 equal at its 0.1% rounding."
+ },
+ "framingham": {
+  "evidence": "A, B, C",
+  "strongest": true,
+  "verification": "Framingham Heart Study spreadsheets: 1,000 patients x 2 models, max rel diff 2.0e-14 (formulas recalculated by LibreOffice); 8/8 cached risks; worked examples: 2/2 score-sheet cases; 32/32 printed coefficients; CVrisk 1.2.1: 19,646 patients, max rel diff 2.1e-14; cvd-risk-scores 1.0.2: 19,898 patients, max rel diff 2.1e-14; does not import with pydantic 2; framingham_risk (commit ae83f7a): 20,000 patients, max rel diff 1.7e-14."
+ },
+ "reynolds": {
+  "evidence": "A (partial), C",
+  "strongest": false,
+  "verification": "N. Cook's SAS program: men 1,022/1,022 (max 1.9e-13 points); women: baseline survival 0.989057 vs printed 0.98634; worked examples: 17/17 within printed precision (14 exact); 19/19 printed terms."
+ },
+ "qrisk3": {
+  "evidence": "A, B",
+  "strongest": true,
+  "verification": "developers' C code: 30,000 patients, max rel diff 4.1e-14; QRISK3 0.6.0: 30,000 patients, max rel diff 4.1e-14; qrisk3-2017 1.0.0 (npm): 30,000 patients, max rel diff 4.1e-14; sisuwellness-qrisk3 1.0.2 (npm): 30,000 patients, max rel diff 4.1e-14."
+ },
+ "qrisk2": {
+  "evidence": "A, B",
+  "strongest": true,
+  "verification": "developers' C code: 30,000 patients (9,188 rejected by both), max rel diff 2.9e-13; qrisk2-2014 0.1.1 (npm): 20,812 patients equal at its 6 decimals of a percentage."
+ },
+ "assign": {
+  "evidence": "A, C",
+  "strongest": true,
+  "verification": "official calculator (NHS Scotland; version 2.0): 200/200 displayed scores; developers' offline calculator 1.5.1 (version 1.0): 1,000/1,000 within 5.7e-14 points (archived 2014 code, run in Node); printed appendix (version 1.0) and supplement (version 2.0): every beta, mean and survival found in the PDF text; 0.2286 typo identified."
+ },
+ "finrisk": {
+  "evidence": "A, C",
+  "strongest": true,
+  "verification": "official calculator (Duodecim): 560/600 values at max rel diff 2.9e-16; 40 floored by the calculator's display; printed equations: 4/4 equations equal Table 1."
+ },
+ "adrs": {
+  "evidence": "C",
+  "strongest": false,
+  "verification": "printed table and statistical syntax: 32/32 terms: Data S1 syntax equals Table 2; no worked example."
+ },
+ "procam": {
+  "evidence": "C",
+  "strongest": false,
+  "verification": "printed point tables: 50/50 bands, 95/95 risk-table rows, 39/39 stroke risks."
+ },
+ "regicor": {
+  "evidence": "C",
+  "strongest": false,
+  "verification": "official charts: men 198/200 cells; women within 1 point (their 65-74 panel repeats 55-64); printed tables and worked examples: Wilson Table 6 verbatim; 18/19 Rev Esp Cardiol rows; 40/40 bands; both worked examples."
+ },
+ "cuore": {
+  "evidence": "A, C",
+  "strongest": true,
+  "verification": "official calculator (Istituto Superiore di Sanità): 300/300 displayed values; printed hazard ratios: 13/14 Table 2 hazard ratios (men's HDL hazard ratio misprinted)."
+ },
+ "china-par": {
+  "evidence": "A, C (partial)",
+  "strongest": false,
+  "verification": "official calculator (National Center for Cardiovascular Diseases): 550/550 displayed values with recovered coefficients; 144/150 held out; printed coefficients and worked examples: recovered coefficients within 0.005 of every printed one; printed coefficients miss the calculator by up to 12.7 points."
+ },
+ "suita": {
+  "evidence": "B (partial), C",
+  "strongest": false,
+  "verification": "printed coefficients and probability tables: LDL sheet = 10 x beta for every entry; TC sheet 3 entries differ; one baseline survival fits both probability tables; NCVC press-release sheet (LDL sheet): 28/28 point entries and 9/9 probability rows; two web calculators of the JAS 2017 adaptation: equal on every shared item."
+ },
+ "suita-cvd": {
+  "evidence": "B (partial), C",
+  "strongest": false,
+  "verification": "printed coefficients and probability table: points = 10 x beta, 40/40; Jcvrisk 0.1.3: same band 2,409/2,416 and 2,411/2,416."
+ },
+ "hisayama": {
+  "evidence": "A (partial), B (partial), C",
+  "strongest": false,
+  "verification": "Japan Atherosclerosis Society 2022 app: 3,920/3,920 shown risks, categories and reference risks (run unmodified); Jcvrisk 0.1.3: 2,702/2,702 within the test tolerance of 1e-12 (largest difference not recorded); printed point derivation and constants: points = weight / 0.144, 18/18; constants checked; Fig. 1 risk table departs from the stated formula."
+ },
+ "epoch-japan": {
+  "evidence": "B (partial), C",
+  "strongest": false,
+  "verification": "Jcvrisk 0.1.3: stroke and CVD 2,416/2,416 within the test tolerance of 1e-12 (largest difference not recorded); its CHD function enters ln TC for ln TC/HDL; worked examples: 2/2 (sums and risks)."
+ },
+ "jals": {
+  "evidence": "B (partial), C",
+  "strongest": false,
+  "verification": "printed rate ratios and risk table: points = 10 x log2 IRR 174/176; Table 6 257/260 five-year and 235/260 ten-year values, rest within 0.01; Jcvrisk 0.1.3: equals the supplement variant for 3,000/3,000 with its blood-pressure rule; departs from the main text."
+ },
+ "predict": {
+  "evidence": "A (partial), C",
+  "strongest": false,
+  "verification": "developers' R code: 7 x 3,000 patients, max abs diff 5.0e-13; every constant identical; printed tables and worked examples: 49/49 rows; 2/2 worked examples."
+ },
+ "life-cvd2": {
+  "evidence": "C",
+  "strongest": false,
+  "verification": "developers' 16 published charts: 7,167/7,168 cells within half a printed unit; printed supplement tables: 36/36 coefficients, 264 baseline survivals, 32 scales."
+ },
+ "score2-diabetes": {
+  "evidence": "A, B, C",
+  "strongest": true,
+  "verification": "official calculator (U-Prevent): 21/22 displayed values (1 at a rounding edge; 10 patients rejected by the form); RiskScorescvd 0.3.1: 20,000 patients, max rel diff 1.14e-13; worked examples: 7/8 printed values (1 misprint)."
+ },
+ "score2-ckd": {
+  "evidence": "A (partial), B (partial), C",
+  "strongest": false,
+  "verification": "developers' online calculator (CKD-PC): 763/852 values at 0.1%; the calculator drops the SCORE2-OP eGFR >= 90 term (64 values); supplement worked example: add-on steps reproduced from the stated base (stated base not reproducible); RiskScorescvd 0.3.1: 53,589 values of 20,000 patients, max rel diff 8.2e-14; the 6,411 aged 70 or more with a positive dipstick left out."
+ },
+ "dial2": {
+  "evidence": "A, C",
+  "strongest": true,
+  "verification": "official calculator (U-Prevent): 58/60 displayed values (2 mis-copied when recorded); worked examples: 6/6 printed values (example B with eGFR 90, not the caption's 70)."
+ },
+ "smart-reach": {
+  "evidence": "A (partial)",
+  "strongest": false,
+  "verification": "developers' calculator spreadsheet: 10-year risk max rel diff 3.1e-15; life expectancy 547/600 (calculator defect in 53)."
+ },
+ "smart2": {
+  "evidence": "A",
+  "strongest": false,
+  "verification": "official calculator (U-Prevent): 49/49 distinct comparable patients: 30 in round 1 and 19 new in round 2, where patient 100 repeated patient 0 and 2 patients had treatments SMART2 does not model."
+ },
+ "chads2": {
+  "evidence": "B, C",
+  "strongest": true,
+  "verification": "published definitions: 160/160 combinations; cliot 1.0.0: 160/160 combinations."
+ },
+ "cha2ds2-vasc": {
+  "evidence": "B, C",
+  "strongest": true,
+  "verification": "published definitions: 640/640 combinations; CHA2DS2-VA 320/320; cliot 1.0.0: 640/640 combinations; CHA2DS2-VA 320/320 as CHA2DS2-VASc with sex male; MedCalc-Bench: 640/640 combinations; CHA2DS2-VA 320/320 as CHA2DS2-VASc with sex male; medikquantis (commit fde7c2d): 640/640 combinations."
+ },
+ "has-bled": {
+  "evidence": "B, C",
+  "strongest": true,
+  "verification": "published definitions: 2,560/2,560 combinations; cliot 1.0.0: 2,560/2,560 combinations; MedCalc-Bench: 2,560/2,560 combinations; medikquantis (commit fde7c2d): 2,560/2,560 combinations."
+ },
+ "heart": {
+  "evidence": "B, C",
+  "strongest": true,
+  "verification": "published definitions and the developers' score card: 18/18 rules; 243/243 card combinations; RiskScorescvd 0.3.1: 5,000/5,000 identical scores."
+ },
+ "timi": {
+  "evidence": "A, B, C",
+  "strongest": true,
+  "verification": "TIMI Study Group calculator app: 128/128 input combinations (second pass); published definitions: 11/11 rules; RiskScorescvd 0.3.1: 5,000/5,000 identical scores."
+ },
+ "edacs": {
+  "evidence": "B, C",
+  "strongest": true,
+  "verification": "published definitions: 29/29 rules; 35,712/35,712 grid combinations; RiskScorescvd 0.3.1: 5,000/5,000 identical scores."
+ },
+ "grace": {
+  "evidence": "A (partial), C",
+  "strongest": false,
+  "verification": "developers' calculator (archived 2004 and 2013 builds): 6-month score 87,808/87,808 band combinations; its in-hospital score is a later nomogram; printed nomograms: 78/78 bands at both ends; worked examples follow a different band-edge reading (ambiguity resolved by the developers); developers' methods document (2010): 29/29 bands equal the continuous score at band midpoints, rounded down."
+ },
+ "grace2": {
+  "evidence": "A (partial), C",
+  "strongest": false,
+  "verification": "developers' web calculator code: 24,572/24,572 displayed values (6,143 combinations x 4 outcomes); unrounded differences up to 1.7e-07, the printed precision of the calculator's lookup tables; developers' 1-year death code (grace.js): 500 patients x 2 models, max rel diff 1.9e-14 (run unmodified in Node); developers' worked examples in the calculator tests: 4/4; printed hazard ratios: 24/24 hazard ratios of Table 2."
+ },
+ "atria_bleeding": {
+  "evidence": "C",
+  "strongest": false,
+  "verification": "published point table: 32/32 combinations; range 0-10."
+ },
+ "atria_stroke": {
+  "evidence": "C",
+  "strongest": false,
+  "verification": "published point table: age points at every band edge; ranges 0-12 and 7-15 over 2,560 combinations."
+ },
+ "crusade": {
+  "evidence": "C",
+  "strongest": false,
+  "verification": "published point table: every band edge of Table 4."
+ },
+ "mesa_chd": {
+  "evidence": "C",
+  "strongest": false,
+  "verification": "published coefficients: formula re-derived from Table 2; binary terms equal their printed hazard ratios."
+ },
+ "china_ascvd_flowchart": {
+  "evidence": "C",
+  "strongest": false,
+  "verification": "published flowchart: 21/21 chart cells at both column edges; direct criteria, lifetime step and secondary rule."
+ },
+ "sg_frs_2023": {
+  "evidence": "C",
+  "strongest": false,
+  "verification": "published coefficients and survival: Equation 2 re-derived from Table 2 for 576 profiles; published point sheets: cells of Tables A1 and A3; ethnic hazard ratios of Tables A2 and A4 at 48/48 cells within rounding."
+ },
+ "pce_revised": {
+  "evidence": "A, C",
+  "strongest": true,
+  "verification": "developers' calculator formula (app.R, commit b9520df): 5,000 patients, max rel diff 1.1e-15; corrected tables (Updated Tables.docx): Appendix Table worked examples 2/2; Table 2, 20/20 to the printed 0.1%."
+ },
+ "orbit": {
+  "evidence": "C",
+  "strongest": false,
+  "verification": "published point table: 32/32 combinations; totals 0-7."
+ },
+ "globorisk_lac": {
+  "evidence": "A, C",
+  "strongest": true,
+  "verification": "developers' R package, commit ea83370 (updated_lac = TRUE): 5,000 patients x 2 versions, max rel diff 3.4e-13; developers' R package 1.0.2 as released, commit af8322e (updated_lac = TRUE): lab 5,000/5,000; office agrees for men, departs for women (SBP-by-sex coefficient applied to sex x smoking; fixed in ea83370); published coefficients: Table 3, both models, each term; published worked example: range and median over 31 countries for a woman and a man, 6/6 to the printed per cent."
+ }
+}

@@ -4,6 +4,7 @@ PYTHONPATH=src venv/bin/python website/scripts/make_models.py
 Each model's example is executed here, so the website shows real calls and their real output.
 """
 
+import inspect
 import json
 from pathlib import Path
 
@@ -14,6 +15,7 @@ import cvd_risk
 PM = "https://pubmed.ncbi.nlm.nih.gov/?term="
 DOI = "https://doi.org/"
 # slug, name, full name, year, region, photo key, group, outcome, paper, verification, evidence, example
+# (verification and evidence here are superseded by website/data/evidence.json)
 M = [
     ("score2", "SCORE2", "Systematic COronary Risk Evaluation 2", "2021", "Europe", "score2_map", "primary",
      "10-year fatal and non-fatal CVD, ages 40-69, four ESC risk regions", DOI + "10.1093/eurheartj/ehab309",
@@ -72,7 +74,7 @@ M = [
      "10-year CVD risk with ethnicity, deprivation and clinical conditions", DOI + "10.1136/bmj.39609.449676.25",
      "ClinRisk's own C code, including its 30,000-patient validation (2.9e-13) (LGPL-3.0 module).", "A",
      'qrisk2(age=64, sex="female", ethnicity="indian", smoking="non", bmi=27, chol_hdl_ratio=4.0, sbp=140)'),
-    ("finrisk", "FINRISK", "FINRISKI 2.0 calculator", "2020", "Finland", "finland_flag", "primary",
+    ("finrisk", "FINRISKI 2.0", "FINRISKI 2.0 calculator", "2020", "Finland", "finland_flag", "primary",
      "10-year CHD, stroke and combined risk, ages 30-74", "https://www.laakarilehti.fi/tieteessa/alkuperaistutkimukset/sepelvaltimotaudin-ja-aivohalvauksen-riskin-arviointi-finriski-2.0-laskurilla/en",
      "Official Finnish calculator: 560 values, max relative difference 3e-16 (40 more floored by its display); Table 1 (4/4 equations).", "A, C",
      'finrisk(age=50, sex="male", smoker=1, total_chol=6.0, hdl_chol=1.3, sbp=140,\n        diabetes=0, parent_mi=1, parent_stroke=0, outcome="cvd")'),
@@ -183,9 +185,38 @@ M = [
      "10-year fatal and non-fatal CVD risk band, with and without cholesterol", PM + "Mendis+WHO+ISH+risk+prediction+charts+2007",
      "Every cell of the guideline's two printed charts (768/768) and R whoishRisk (3 transcription errors in it corrected).", "A, B",
      'who_ish(age=60, sex="male", smoker=1, sbp=150, diabetes=0, region="eur_a", total_chol=6.0)'),
+    ("atria_stroke", "ATRIA stroke", "ATRIA stroke risk score (atrial fibrillation)", "2013", "United States (California)", "stroke_ct", "conditions",
+     "Thromboembolism in atrial fibrillation off warfarin, points 0-15", DOI + "10.1161/jaha.113.000250", "", "",
+     'atria_stroke(age=78, sex="female", prior_stroke=0, diabetes=1, heart_failure=0, hypertension=1,\n             proteinuria=0, egfr_lt45_or_esrd=0)'),
+    ("atria_bleeding", "ATRIA bleeding", "ATRIA bleeding risk score", "2011", "United States (California)", "warfarin", "conditions",
+     "Major haemorrhage on warfarin, points 0-10", DOI + "10.1016/j.jacc.2011.03.031", "", "",
+     'atria_bleeding(age=78, anemia=1, severe_renal=0, prior_hemorrhage=0, hypertension=1)'),
+    ("orbit", "ORBIT", "ORBIT bleeding risk score", "2015", "United States", "warfarin", "conditions",
+     "Major bleeding on oral anticoagulation, points 0-7", DOI + "10.1093/eurheartj/ehv476", "", "",
+     'orbit(age=78, reduced_hemoglobin=1, bleeding_history=0, egfr_lt60=1, antiplatelet=0)'),
+    ("crusade", "CRUSADE", "CRUSADE bleeding score (NSTEMI)", "2009", "United States", "blood_bag", "acute",
+     "In-hospital major bleeding in non-ST-elevation myocardial infarction, points 1-100", DOI + "10.1161/circulationaha.108.828541", "", "",
+     'crusade(hematocrit=36, crcl=60, heart_rate=90, sex="female", heart_failure=0,\n        vascular_disease=1, diabetes=1, sbp=110)'),
+    ("mesa_chd", "MESA CHD", "MESA 10-year CHD risk, with and without coronary calcium", "2015", "United States (multi-ethnic)", "coronary_calcium", "primary",
+     "10-year coronary heart disease, ages 45-85, four ethnic groups, optional CAC score", DOI + "10.1016/j.jacc.2015.08.035", "", "",
+     'mesa_chd(age=60, sex="male", race="white", diabetes=0, smoker=0, total_chol=5.2, hdl_chol=1.3,\n         lipid_meds=0, sbp=130, bp_meds=0, family_history=0, cac=100)'),
+    ("pce_revised", "Revised PCE", "Revised Pooled Cohort Equations (Yadlowsky 2018)", "2018", "United States", "us_flag", "primary",
+     "10-year ASCVD in black and white adults, ages 40-79, re-estimated in six cohorts", DOI + "10.7326/M17-3011", "", "",
+     'pce_revised(age=55, sex="female", race="african_american", total_chol=5.5, hdl_chol=1.3,\n            sbp=140, bp_treated=1, smoker=0, diabetes=0)'),
+    ("globorisk_lac", "Globorisk-LAC", "Globorisk recalibrated for Latin America and the Caribbean", "2022", "Latin America and the Caribbean, 31 countries", "latin_america", "primary",
+     "10-year fatal and non-fatal CVD, ages 40-74, laboratory and office versions", DOI + "10.1016/j.lana.2022.100258", "", "",
+     'globorisk(age=55, sex="female", sbp=140, smoker=0, country="BRA", year=2020,\n          total_chol=5.5, diabetes=0, lac=True)'),
+    ("china_ascvd_flowchart", "China ASCVD flowchart", "Chinese guideline ASCVD risk flowchart (2023)", "2023", "China", "china_flag", "primary",
+     "ASCVD risk level (low to ultra-high) from the guideline flowchart, with lifetime-risk step", DOI + "10.3389/fphar.2023.1190934", "", "",
+     'china_ascvd_flowchart(age=50, sex="male", total_chol=5.8, ldl_chol=3.6, hdl_chol=0.9,\n                      hypertension=1, smoker=1, diabetes=0, ckd=0, sbp=145, dbp=90, bmi=27)'),
+    ("sg_frs_2023", "SG-FRS-2023", "Singapore-modified Framingham Risk Score 2023", "2023", "Singapore", "singapore_flag", "primary",
+     "10-year CHD in Chinese, Malay and Indian adults, ages 20-79; equation and point score", "https://go.gov.sg/acg-sgfrs-2023", "", "",
+     'sg_frs_2023(age=55, sex="male", ethnicity="malay", total_chol=5.5, hdl_chol=1.2, sbp=140,\n            bp_treated=0, smoker=1)'),
 ]
 REPORT = {"suita-cvd": "suita_cvd", "score2-op": "score2", "score2-diabetes": "score2", "score2-asia-pacific": "score2", "cha2ds2-vasc": "af",
-          "chads2": "af", "has-bled": "af", "uniscore": None}
+          "chads2": "af", "has-bled": "af", "uniscore": None,
+          "atria_stroke": "atria", "atria_bleeding": "atria", "mesa_chd": "mesa", "china_ascvd_flowchart": "china_ascvd",
+          "sg_frs_2023": "sg_frs", "globorisk_lac": "globorisk/REPORT_LAC.md"}
 GITHUB = "https://github.com/m-aljasem/PyCVDRisk/blob/HEAD/"
 GROUPS = {"primary": "Primary prevention", "conditions": "Diabetes, kidney disease, established CVD and atrial fibrillation",
           "acute": "Acute chest pain and coronary syndromes"}
@@ -195,20 +226,42 @@ def main():
     ns = {k: getattr(cvd_risk, k) for k in cvd_risk.__all__}
     photos = json.loads((Path(__file__).parents[1] / "data" / "photos.json").read_text())
     out = []
+    # evidence, verification text, discrepancies and headline counts: website/data/*.json, written with the reports
+    data = Path(__file__).resolve().parents[1] / "data"
+    records = json.loads((data / "discrepancies.json").read_text())
+    generated = json.loads((data / "evidence.json").read_text())
+    assert set(generated) == {m[0] for m in M}, set(generated) ^ {m[0] for m in M}
     for slug, name, full, year, region, photo, group, outcome, paper, verif, ev, ex in M:
+        verif, ev, strongest = generated[slug]["verification"], generated[slug]["evidence"], generated[slug]["strongest"]
         r = np.asarray(eval(ex, ns), dtype=float)
         assert np.isfinite(r).all(), (slug, r)
         assert photo in photos, photo
         rep = REPORT.get(slug, slug.replace("-", "_"))
+        rep = rep and (f"reference/{rep}" if rep.endswith(".md") else f"reference/{rep}/REPORT.md")
         if rep:
-            assert (Path(__file__).parents[2] / "reference" / rep / "REPORT.md").exists(), rep
-        out.append({"slug": slug, "report": rep and f"{GITHUB}reference/{rep}/REPORT.md", "name": name, "fullName": full, "year": year, "region": region, "photo": photo, "group": group,
-                        "outcome": outcome, "paperUrl": paper, "verification": verif, "evidence": ev,
+            assert (Path(__file__).parents[2] / rep).exists(), rep
+        out.append({"slug": slug, "report": rep and f"{GITHUB}{rep}", "name": name, "fullName": full, "year": year, "region": region, "photo": photo, "group": group,
+                        "outcome": outcome, "paperUrl": paper, "verification": verif, "evidence": ev, "strongest": strongest,
                         "example": f"from cvd_risk import {ex.split('(')[0]}\n\n{ex}",
+                        "inputs": [p.name if p.default is inspect.Parameter.empty else f"{p.name}={p.default!r}"
+                                   for p in inspect.signature(ns[ex.split('(')[0]]).parameters.values()],
+                        "discrepancies": [{"class": d["class"], "finding": d["finding"], "resolution": d.get("resolution", "")}
+                                          for d in records if d["score"] == slug],
                         "result": np.array2string(r, precision=4, separator=", ") if r.ndim else f"{float(r):.4g}"})
     dest = Path(__file__).parents[1] / "data" / "models.json"
-    dest.write_text(json.dumps({"groups": GROUPS, "models": out, "version": cvd_risk.__version__}, indent=1) + "\n")
+    counts = json.loads((data / "counts.json").read_text())
+    assert counts["scores"] == len(out) and counts["strongest"] == sum(m["strongest"] for m in out), counts
+    dest.write_text(json.dumps({"groups": GROUPS, "models": out, "counts": counts, "version": cvd_risk.__version__}, indent=1) + "\n")
     print(len(out), "models ->", dest)
+    # every image with its author, source and licence (the /credits page shows the same data)
+    files = {f.name for f in (Path(__file__).parents[1] / "public" / "images" / "regions").glob("*.jpg")}
+    assert files == {p["file"] for p in photos.values()}, files ^ {p["file"] for p in photos.values()}
+    (Path(__file__).parents[1] / "public" / "images" / "CREDITS.md").write_text(
+        "# Image credits\n\nGenerated from `website/data/photos.json` by `website/scripts/make_models.py`. Images were resized"
+        " and cropped; the maps were drawn on the NASA image named (see `make_maps.py`).\n\n"
+        "| File | Shows | Author | Licence | Source |\n|---|---|---|---|---|\n"
+        + "".join(f"| regions/{p['file']} | {p['caption']} | {p['artist']} | {p['license']} | {p['page']} |\n"
+                  for p in sorted(photos.values(), key=lambda p: p["file"])))
     # sitemap and robots.txt: the site's pages plus one page per model
     site = "https://pycvdrisk.aljasem.eu.org"
     paths = ["/", "/demo", "/about", "/credits"] + [f"/docs/models/{m['slug']}" for m in out]

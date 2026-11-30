@@ -4,6 +4,7 @@ import Seo from '@/components/Seo'
 import Footer from '@/components/Footer'
 import { REPO, SITE_URL } from '@/lib/site'
 import { SyntaxHighlightedCode } from '@/components/Code'
+import EvidenceBadges from '@/components/EvidenceBadges'
 import { models, groups, photoFor, evidenceLabel, referenceVerified, type Model } from '@/lib/models'
 import {
   ArrowLeftIcon,
@@ -22,6 +23,8 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }: { params: { modelName: string } }) {
   return { props: { model: models.find(m => m.slug === params.modelName) } }
 }
+
+const CLASS: Record<string, string> = { publication: 'Publication', reference: 'Reference', ambiguity: 'Ambiguity', ours: 'Our error' }
 
 export default function ModelDocumentation({ model }: { model: Model }) {
   const photo = photoFor(model.photo)
@@ -61,7 +64,7 @@ export default function ModelDocumentation({ model }: { model: Model }) {
       <div className="min-h-screen bg-gray-50">
         {/* Header with the region's photo */}
         <header className="relative h-72 md:h-80 text-white">
-          <img src={`/images/regions/${photo.file}`} alt={photo.caption} className="absolute inset-0 w-full h-full object-cover" />
+          <img src={`/images/regions/${photo.file}`} alt={photo.caption} title={`${photo.caption}. ${photo.artist}, ${photo.license}`} className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-end pb-8">
             <Link href="/#models" className="flex items-center text-white/90 hover:text-white mb-4 w-fit">
@@ -90,10 +93,10 @@ export default function ModelDocumentation({ model }: { model: Model }) {
 
               <div className="bg-white rounded-xl shadow-lg p-8">
                 <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center">
-                  <CheckBadgeIcon className={`h-7 w-7 mr-2 ${referenceVerified(model.evidence) ? 'text-emerald-500' : 'text-amber-500'}`} />
+                  <CheckBadgeIcon className={`h-7 w-7 mr-2 ${referenceVerified(model) ? 'text-emerald-500' : 'text-amber-500'}`} />
                   Verification
                 </h2>
-                <p className="text-sm font-semibold text-gray-500 mb-2">{evidenceLabel(model.evidence)}</p>
+                <p className="text-sm font-semibold text-gray-500 mb-2 flex items-center gap-2"><EvidenceBadges evidence={model.evidence} /> {evidenceLabel(model)}</p>
                 <p className="text-gray-700 leading-relaxed">{model.verification}</p>
                 {model.report && (
                   <a href={model.report} target="_blank" rel="noopener noreferrer"
@@ -102,6 +105,30 @@ export default function ModelDocumentation({ model }: { model: Model }) {
                     <ArrowTopRightOnSquareIcon className="h-4 w-4 ml-1" />
                   </a>
                 )}
+              </div>
+
+              <div className="bg-white rounded-xl shadow-lg p-8">
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">Discrepancies found</h2>
+                {model.discrepancies.length === 0 ? (
+                  <p className="text-gray-700">None recorded.</p>
+                ) : (
+                  <ul className="space-y-3">
+                    {model.discrepancies.map((d, i) => (
+                      <li key={i} className="text-gray-700 leading-relaxed">
+                        <span className="text-xs font-semibold uppercase tracking-wide text-gray-500 mr-2">{CLASS[d.class] ?? d.class}</span>
+                        {d.finding} {d.resolution && <span className="text-gray-500">Resolution: {d.resolution}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="bg-white rounded-xl shadow-lg p-8">
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">Inputs</h2>
+                <p className="text-gray-700 mb-3">The arguments of <code className="bg-gray-100 px-1.5 py-0.5 rounded">{model.example.split('\n\n')[1].split('(')[0]}</code>, with defaults where it has them; units are in the function&apos;s docstring.</p>
+                <div className="flex flex-wrap gap-2">
+                  {model.inputs.map(a => <code key={a} className="bg-gray-100 px-2 py-0.5 rounded text-sm">{a}</code>)}
+                </div>
               </div>
 
               <div className="bg-white rounded-xl shadow-lg p-8">
