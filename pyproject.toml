@@ -11,6 +11,13 @@ requires-python = ">=3.10"
 license = {text = "MIT AND LGPL-3.0-or-later"}  # LGPL covers src/cvd_risk/qrisk2 and qrisk3 only
 authors = [{name = "Mohamad AlJasem", email = "mohamad@aljasem.eu.org"}]
 dependencies = ["numpy>=1.24"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
 
 [project.optional-dependencies]
 test = ["pytest>=7.4", "hypothesis>=6.80", "pandas>=2.0", "pypdf>=4", "pyyaml>=6"]
