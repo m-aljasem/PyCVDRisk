@@ -151,7 +151,8 @@ def _booklet(pdf, sha, regions, pages):
     return out, worst
 
 
-# WHO/ISH risk prediction charts for 14 WHO epidemiological sub-regions (WHO, PDF of 2012, file simplifiedtools-m2.pdf;
+# WHO/ISH risk prediction charts for 14 WHO epidemiological sub-regions (WHO 2012,
+# https://www.ncbi.nlm.nih.gov/books/NBK148602/bin/simplifiedtools-m2.pdf;
 # WHO copyright, not stored; checksum in source/WHO14.sha256). One chart per page: with
 # cholesterol on pages 8-9 (AFR), 13-15 (AMR), 20-21 (EMR), 25-27 (EUR), 32-33 (SEAR), 37-38 (WPR); without
 # cholesterol on the pages after each. Legend colours (page 13): green, yellow, orange, red, dark red.

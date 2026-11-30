@@ -13,8 +13,11 @@ without cholesterol).
 
 WHO published the charts of all 14 subregions separately. Three of those publications were read cell by cell:
 
-- *WHO/ISH risk prediction charts for 14 WHO epidemiological sub-regions* (WHO; a PDF created 2012-07-06, file
-  `simplifiedtools-m2.pdf`): one page per chart, with and without
+- *WHO/ISH risk prediction charts for 14 WHO epidemiological sub-regions* (WHO 2012, file `simplifiedtools-m2.pdf`,
+  https://www.ncbi.nlm.nih.gov/books/NBK148602/bin/simplifiedtools-m2.pdf), one of the simplified tools for
+  implementing WHO's *Prevention and Control of Noncommunicable Diseases: Guidelines for Primary Health Care
+  in Low Resource Settings* (Geneva, 2012; ISBN 978 92 4 154839 7; https://www.ncbi.nlm.nih.gov/books/NBK148602/): one page per
+  chart, with and without
   cholesterol, for all 14 subregions (pages 8-40).
 - The pocket guidelines for the South-East Asia Region (WHO 2007, ISBN 978 92 4 154725 3; SEAR B and SEAR D),
   https://iris.who.int/handle/10665/43786.
@@ -95,5 +98,5 @@ They are kept as published: the charts tabulate simulated means, which need not 
 ## 5. Limitations
 
 - The SBP and cholesterol cut points are whoishRisk's convention; the guideline states none.
-- The 14-subregion charts are not in WHO's IRIS repository, and their place of publication on WHO's site was not
-  recorded. Its cells agree with both pocket guidelines in all 3,072 cells they share.
+- The copy read was not compared by checksum with the file at the NCBI Bookshelf address, which refuses scripted
+  requests. Its cells agree with both pocket guidelines in all 3,072 cells they share.
