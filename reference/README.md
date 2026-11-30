@@ -51,6 +51,7 @@ Japanese scores vs the R package Jcvrisk: `python reference/jcvrisk/make_patient
 | ATRIA stroke | verified; age points at every band edge, with and without prior stroke; ranges 0-12 and 7-15 over 2,560 combinations | Singer 2013 (Table 3) | C | `atria/REPORT.md` |
 | ORBIT bleeding | verified; 32/32 combinations against Table 2's footnote; totals 0-7 | O'Brien 2015 (Tables 2-4) | C | `orbit/REPORT.md` |
 | CRUSADE bleeding | verified; every band of Table 4 at both edges | Subherwal 2009 (Table 4) | C | `crusade/REPORT.md` |
+| MESA CHD (with and without CAC) | verified; formula re-derived from Table 2; binary terms equal their printed hazard ratios; developers' calculator not yet entered | McClelland 2015 (Table 2) | C | `mesa/REPORT.md` |
 | Aus CVD Risk Calculator (AUS-PREDICT 2023; general and diabetes equations) | implemented, **not exported** (licence, owner action 20); developers' calculator code run unmodified: 6,000/6,000 displayed values (max rel diff 1.6e-7, its e = 2.718282); 16/16 Box 5 recalibration factors, centring values = Box 1/6 means | Heart Foundation calculator (cvdcheck.org.au, bundle archived); Paige 2025 (Med J Aust; Boxes 1, 5, 6) | A + C | `auscvd/REPORT.md` |
 
 ## Owner actions needed

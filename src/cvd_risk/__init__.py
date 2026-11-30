@@ -6,6 +6,7 @@ from cvd_risk.china_par import china_par
 from cvd_risk.cuore import cuore
 from cvd_risk.af import atria_bleeding, atria_stroke, cha2ds2_va, cha2ds2_vasc, chads2, has_bled, orbit
 from cvd_risk.crusade import crusade
+from cvd_risk.mesa import mesa_chd
 from cvd_risk.dial2 import dial2
 from cvd_risk.edacs import edacs
 from cvd_risk.epoch_japan import epoch_japan
@@ -49,5 +50,5 @@ from cvd_risk.uniscore import guideline_score, uniscore
 from cvd_risk.who2019 import who2019
 from cvd_risk.who_ish import who_ish
 
-__all__ = ["adrs", "assign", "atria_bleeding", "atria_stroke", "cha2ds2_va", "cha2ds2_vasc", "chads2", "china_par", "crusade", "cuore", "dial2", "edacs", "epoch_japan", "finrisk", "framingham", "globorisk", "grace2", "grace_6month", "grace_hospital", "guideline_score", "has_bled", "heart", "hisayama", "hisayama_points", "hisayama_points_risk", "jals", "jals_risk", "life_cvd2", "orbit", "pce", "predict_bleed", "predict_cvd", "predict_cvd_bmi", "predict_cvd_policy", "predict_post_acs", "predict_post_cvd", "predict_t2d", "prevent", "procam", "procam_stroke", "qrisk2", "qrisk3", "regicor", "reynolds", "score", "score2", "score2_asia_pacific", "score2_ckd", "score2_diabetes", "score2_op", "smart2", "smart_reach", "suita", "suita_cvd", "suita_cvd_risk", "suita_risk", "timi", "uniscore", "who2019", "who_ish"]
+__all__ = ["adrs", "assign", "atria_bleeding", "atria_stroke", "cha2ds2_va", "cha2ds2_vasc", "chads2", "china_par", "crusade", "cuore", "dial2", "edacs", "epoch_japan", "finrisk", "framingham", "globorisk", "grace2", "grace_6month", "grace_hospital", "guideline_score", "has_bled", "heart", "hisayama", "hisayama_points", "hisayama_points_risk", "jals", "jals_risk", "life_cvd2", "mesa_chd", "orbit", "pce", "predict_bleed", "predict_cvd", "predict_cvd_bmi", "predict_cvd_policy", "predict_post_acs", "predict_post_cvd", "predict_t2d", "prevent", "procam", "procam_stroke", "qrisk2", "qrisk3", "regicor", "reynolds", "score", "score2", "score2_asia_pacific", "score2_ckd", "score2_diabetes", "score2_op", "smart2", "smart_reach", "suita", "suita_cvd", "suita_cvd_risk", "suita_risk", "timi", "uniscore", "who2019", "who_ish"]
 __version__ = "2.0.1"
