@@ -45,3 +45,22 @@ OFFICE = {
 # 2000-2020, follow-up 1-10 years.
 AGE_RANGE = (40, 81)  # half-open; ages are truncated to whole years as in the source
 YEAR_RANGE = (2000, 2020)
+
+# Globorisk-LAC: Cohorts Consortium of Latin America and
+# the Caribbean (CC-LAC). Lancet Reg Health Am 2022;9:100258, doi:10.1016/j.lana.2022.100258, Table 3, "Globorisk-LAC"
+# columns (log hazard ratios, 4 decimals). SBP per 10 mmHg, BMI per 5 kg/m^2; the only age interaction is with SBP;
+# interactions with sex are with female sex. The baseline hazards and mean risk factors are the Globorisk ones
+# (data.npz), which is how the developers' package applies the update (updated_lac = TRUE).
+LAB_LAC = {
+    "main_sbp": 0.4189, "main_tc": 0.1203, "main_dm": 0.6691, "main_smk": 0.3268,
+    "main_female_dm": 0.1024, "main_female_smk": 0.1469, "tvc_sbp": -0.0034,
+}
+OFFICE_LAC = {
+    "main_sbp": 0.4377, "main_bmi": 0.0495, "main_smk": 0.3083, "main_female_smk": 0.1843,
+    "main_female_sbp": 0.0069, "tvc_sbp": -0.0035,
+}
+# The 31 countries the update applies to: the developers' package, reference/vendor/globorisk/R/globorisk.R (LACs);
+# the paper gives charts for 31 countries.
+LAC_COUNTRIES = ("ARG", "ATG", "BHS", "BLZ", "BOL", "BRA", "BRB", "CHL", "COL", "CRI", "CUB", "DOM", "ECU", "GRD",
+                 "GTM", "GUY", "HND", "HTI", "JAM", "LCA", "MEX", "NIC", "PAN", "PER", "PRY", "SLV", "SUR", "TTO",
+                 "URY", "VCT", "VEN")

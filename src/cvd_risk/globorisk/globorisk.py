@@ -29,15 +29,19 @@ def _data():
 
 def globorisk(
     age, sex, sbp, smoker, country, year,
-    total_chol=None, diabetes=None, bmi=None, version="lab", horizon=10,
+    total_chol=None, diabetes=None, bmi=None, version="lab", horizon=10, lac=False,
 ) -> np.ndarray:
     """Globorisk risk over `horizon` years (1-10) from baseline `year` (2000-2020).
 
     version "lab" and "fatal" need total_chol and diabetes; "office" needs bmi.
     `country` is an ISO 3166-1 alpha-3 code (e.g. "USA", "SDN").
+    lac=True: Globorisk-LAC (lab or office), for the 31 countries of Latin America and the Caribbean only; other
+    countries give NaN.
     """
     if version not in VERSIONS:
         raise ValueError(f"version must be one of {VERSIONS}")
+    if lac and version == "fatal":
+        raise ValueError("Globorisk-LAC has no fatal version")
     if not (isinstance(horizon, (int, np.integer)) and 1 <= horizon <= 10):
         raise ValueError("horizon must be a whole number of years from 1 to 10")
     office = version == "office"
@@ -59,6 +63,8 @@ def globorisk(
         (a >= C.AGE_RANGE[0]) & (a < C.AGE_RANGE[1]) & (yr >= C.YEAR_RANGE[0])
         & (yr <= C.YEAR_RANGE[1]) & (yr == np.trunc(yr)) & (female >= 0) & (iso >= 0)
     )
+    if lac:
+        ok &= np.isin(iso, [isos.index(c) for c in C.LAC_COUNTRIES if c in isos])
     # Index arrays only for valid rows; others point at slot 0 and are masked at the end.
     ai = np.where(ok, a, 40).astype(int)
     yi = np.where(ok, yr, 2000).astype(int)
@@ -67,7 +73,18 @@ def globorisk(
     m = means[ci, si, np.minimum(ai // 5 - 8, 8)]  # age group 40-44 -> 0 ... 80-84 -> 8
 
     sbp_c, smk_c = sbp / 10 - m[..., 0], smk - m[..., 3]
-    if office:
+    if lac and office:
+        c, x3_c = C.OFFICE_LAC, x3 - m[..., 4]
+        main = c["main_sbp"] * sbp_c + c["main_bmi"] * x3_c + c["main_smk"] * smk_c \
+            + c["main_female_smk"] * si * smk_c + c["main_female_sbp"] * si * sbp_c
+        tvc = c["tvc_sbp"] * sbp_c
+    elif lac:
+        c = C.LAB_LAC
+        tc_c, dm_c = x3 - m[..., 1], dm - m[..., 2]
+        main = c["main_sbp"] * sbp_c + c["main_tc"] * tc_c + c["main_dm"] * dm_c + c["main_smk"] * smk_c \
+            + c["main_female_dm"] * si * dm_c + c["main_female_smk"] * si * smk_c
+        tvc = c["tvc_sbp"] * sbp_c
+    elif office:
         c, x3_c = C.OFFICE, x3 - m[..., 4]
         main = c["main_sbp"] * sbp_c + c["main_bmi"] * x3_c + c["main_smk"] * smk_c \
             + c["main_female_smk"] * si * smk_c

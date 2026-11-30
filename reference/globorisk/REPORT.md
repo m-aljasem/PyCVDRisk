@@ -51,13 +51,12 @@ packs them into `src/cvd_risk/globorisk/data.npz` (1.3 MB).
 2. **Reference contradicts its own warning for age > 80.** It warns these ages
    "will be returned as NAs" but returns values when the horizon is short.
    This package follows the documented rule (NaN at age >= 81).
-3. **Possible bug in the reference's optional LAC update (office version):** the
+3. **Bug in the reference's LAC update (office version), fixed by the developers:** the
    term `main_sbpsexc` (an SBP x sex interaction by name) is multiplied by
-   sex x smoking instead of sex x SBP. Not used by default (`updated_lac = FALSE`);
-   the LAC update is not implemented here. To confirm with the authors.
+   sex x smoking instead of sex x SBP in release 1.0.2; corrected in the developers' commit ea83370.
+   Globorisk-LAC is implemented here (`lac=True`) and verified in `REPORT_LAC.md`.
 
 ## 5. Open items
 
 - Check rounded coefficients against the papers' printed tables.
 - Reproduce published country risk charts (Ueda 2017) cell by cell.
-- LAC-recalibrated equations (`updated_lac`) not implemented.
