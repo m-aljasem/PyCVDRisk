@@ -40,7 +40,7 @@ Japanese scores vs the R package Jcvrisk: `python reference/jcvrisk/make_patient
 | Hisayama 2022 (ASCVD; equation, non-HDL variant, point score) | verified; points = weight / 0.144 18/18; point constant and both equation constants checked; Jcvrisk 2,702/2,702 (1e-12); ecg.watson.jp (JAS 2022 chart) 79/80 cells; Fig. 1 risk table departs from the stated formula (documented) | Honda 2022 (J Atheroscler Thromb; Table 2, Fig. 1, Suppl Tables 1-4); Jcvrisk 0.1.3; ecg.watson.jp | C + B | `hisayama/REPORT.md` |
 | EPOCH-JAPAN 2021 (CHD, stroke, CVD death) | verified; worked examples 2/2 (sums and risks); Jcvrisk stroke and CVD 2,416/2,416 (1e-12); Jcvrisk CHD uses ln TC for ln TC/HDL (documented) | Li 2021 (J Atheroscler Thromb; Table 2, Suppl Table 2); Jcvrisk 0.1.3 | C + B | `epoch_japan/REPORT.md` |
 | JALS score 2019 (stroke, AMI, composite, CVD death; with/without AF) | verified; points = 10 x log2 IRR 174/176 (2 at a rounding edge); Table 6 constants recovered: 257/260 five-year, 235/260 ten-year values, rest within 0.01; worked example; no risk table for the models without AF; Jcvrisk departs from the paper (documented) | Harada 2019 (Hypertens Res; Tables 2-6) | C | `jals/REPORT.md` |
-| WHO/ISH charts 2007 (14 subregions, with/without cholesterol) | verified; 3 whoishRisk transcription errors corrected | guideline's 2 printed charts (768 cells); whoishRisk 1.0 table (10,752 cells) and its R lookup logic (transliterated, not run) | A (2 subregions) + B | `who_ish/REPORT.md` |
+| WHO/ISH charts 2007 (14 subregions, with/without cholesterol) | verified; WHO's charts for the 14 subregions read cell by cell: 10,752/10,752 cells; AFRO and SEAR pocket guidelines 1,536/1,536 each; whoishRisk 1.0 run unmodified: 20,000/20,000 patients; the guideline's sample chart for SEAR-D (Annex 3) differs from the regional charts in 3 cells (regional charts followed); EMR-B sample chart 128/128 | WHO 14-subregion charts; AFRO and SEAR pocket guidelines; guideline's 2 printed charts; whoishRisk 1.0 (R) | A (charts) + B | `who_ish/REPORT.md` |
 | HEART | verified; 18/18 published rules | Melki & Jernberg 2013 (Table 1, Methods); RiskScorescvd 0.3.1 | C + B | `heart/REPORT.md` |
 | CHADS2, CHA2DS2-VASc, CHA2DS2-VA, HAS-BLED | verified; 32/32 published rules, definitions quoted from the PDFs | Gage 2001; Lip 2010; Pisters 2010; 2024 ESC AF guideline (CHA2DS2-VA, 320/320 combinations) | C | `af/REPORT.md` |
 | TIMI UA/NSTEMI | verified; 11/11 published rules | Antman 2000 (Table 1); RiskScorescvd 0.3.1 | C + B | `timi/REPORT.md` |
@@ -82,8 +82,8 @@ Japanese scores vs the R package Jcvrisk: `python reference/jcvrisk/make_patient
 6. **DIAL2 — optional note to the authors.** Figure 3B is reproduced with eGFR 90, not the 70 in
    its caption and the text (see `dial2/REPORT.md`). U-Prevent run done (level A); re-read the life
    expectancy of patients 18 and 19 by hand (the browser assistant copied the previous patient's).
-7. **Dropped by the owner:** models older than about two decades are not pursued further (WHO/ISH
-   regional charts, QRISK1). Implemented ones stay as they are.
+7. **Dropped by the owner:** models older than about two decades are not pursued further (QRISK1).
+   Implemented ones stay as they are. (The WHO/ISH regional charts were since read in full: `who_ish/REPORT.md`.)
 8. **Sources still blocked, please add to `Formulas/` or Zotero.**
    - **SMART (2013):** Dorresteijn, Heart 2013, online supplements 2 (calculation sheet) and 6
      (baseline survival and centring). The paper gives only the coefficients.

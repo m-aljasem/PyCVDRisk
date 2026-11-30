@@ -22,9 +22,9 @@ PALETTE = np.array([(120, 176, 72), (248, 240, 88), (232, 136, 72), (216, 32, 56
 AGES, SBPS = (70, 60, 50, 40), (180, 160, 140, 120)  # top to bottom, as printed
 
 
-def render(page, dpi=200):
+def render(page, dpi=200, pdf=None):
     out = subprocess.run(["gs", "-q", "-dNOPAUSE", "-dBATCH", "-sDEVICE=ppmraw", f"-r{dpi}",
-                          f"-dFirstPage={page}", f"-dLastPage={page}", "-sOutputFile=-", str(PDF)],
+                          f"-dFirstPage={page}", f"-dLastPage={page}", "-sOutputFile=-", str(pdf or PDF)],
                          capture_output=True, check=True).stdout
     head, pos = [], 0
     while len(head) < 4:  # P6 width height maxval, skipping '#' comment lines
@@ -48,12 +48,12 @@ def _runs(profile, min_gap):
     return [(a, b + 1) for a, b in out if b + 1 - a > 20]
 
 
-def _cells(page, box, ncol, nrow):
+def _cells(page, box, ncol, nrow, pdf=None, palette=PALETTE):
     """Band index of each cell; panels found as coloured blocks inside `box` (page fractions)."""
-    img = render(page)
+    img = render(page, pdf=pdf)
     h, w, _ = img.shape
     sub = img[int(box[1] * h):int(box[3] * h), int(box[0] * w):int(box[2] * w)]
-    d = np.linalg.norm(sub[:, :, None, :] - PALETTE[None, None], axis=3)
+    d = np.linalg.norm(sub[:, :, None, :] - palette[None, None], axis=3)
     coloured = d.min(axis=2) < 40
     xs, ys = _runs(coloured.sum(axis=0), 8), _runs(coloured.sum(axis=1), 8)
     grid = np.zeros((len(ys) * nrow, len(xs) * ncol), int)
@@ -104,3 +104,79 @@ def whoishrisk():
             for reg in list(r)[7:]:
                 out[(reg.lower(),) + k] = BANDS.index(r[reg])
     return out
+
+
+# WHO/ISH pocket guidelines for the African Region (AFR D and AFR E), WHO 2007, from
+# https://www.afro.who.int/sites/default/files/2017-06/Pocket%20CVD%20manual%20English.pdf (not stored; checksum
+# in source/AFRO_POCKET.sha256). Page 10: Figures 1-2 (with cholesterol), page 11: Figures 3-4 (without).
+# Its key colours differ from the guideline's; the legend reads green, yellow, orange, red, dark red.
+AFRO_PALETTE = np.array([(176, 200, 0), (248, 232, 0), (232, 120, 0), (224, 0, 0), (184, 16, 16)])
+AFRO_SHA256 = "6ad61e0b717077a63359551e616d0d337f0f87a7d319809d22e6c4cd7998b64c"
+
+
+def afro(pdf):
+    """{(region, diabetes, male, smoker, age, sbp, chol): band} for every cell of the four AFR charts, and the
+    worst colour distance. Each chart: with diabetes (top), without (bottom); 4 age rows (70..40); 4 panel
+    columns (men non-smoker, men smoker, women non-smoker, women smoker); 4 SBP rows (180..120); 5 cholesterol
+    columns (4..8 mmol/L) or 1 without cholesterol."""
+    return _booklet(pdf, AFRO_SHA256, ("afr_d", "afr_e"), (10, 11))
+
+
+# WHO/ISH pocket guidelines for the South-East Asia Region (SEAR B and SEAR D), WHO 2007, ISBN 978 92 4 154725 3
+# (file 9789241547253_eng.pdf, https://iris.who.int/handle/10665/43786; not stored; checksum in source/SEAR_POCKET.sha256).
+# Same layout and key colours as the AFRO booklet: page 10 with cholesterol, page 11 without.
+SEAR_SHA256 = "ab4beff8d7784bcad3f362fadf535d5f176f407ae8f24fff2dc2602446045de8"
+
+
+def sear(pdf):
+    """As afro, for the SEAR B and SEAR D charts of the SEAR booklet."""
+    return _booklet(pdf, SEAR_SHA256, ("sear_b", "sear_d"), (10, 11))
+
+
+def _booklet(pdf, sha, regions, pages):
+    import hashlib
+    assert hashlib.sha256(Path(pdf).read_bytes()).hexdigest() == sha, "not the file used for the verification"
+    out, worst = {}, 0.0
+    for page, ncol, chol in ((pages[0], 5, True), (pages[1], 1, False)):
+        for region, x0, x1 in ((regions[0], 0.02, 0.49), (regions[1], 0.52, 0.99)):
+            g, wst = _cells(page, (x0, 0.17, x1, 0.95), ncol, 4, pdf=pdf, palette=AFRO_PALETTE)
+            assert g.shape == (32, 4 * ncol), (region, page, g.shape)
+            worst = max(worst, wst)
+            for i in range(8):
+                for j, (male, sm) in enumerate(((1, 0), (1, 1), (0, 0), (0, 1))):
+                    for r in range(4):
+                        for c in range(ncol):
+                            out[(region, int(i < 4), male, sm, AGES[i % 4], SBPS[r], 4 + c if chol else 0)] = \
+                                g[i * 4 + r, j * ncol + c]
+    return out, worst
+
+
+# WHO/ISH risk prediction charts for 14 WHO epidemiological sub-regions (WHO, PDF of 2012, file simplifiedtools-m2.pdf;
+# WHO copyright, not stored; checksum in source/WHO14.sha256). One chart per page: with
+# cholesterol on pages 8-9 (AFR), 13-15 (AMR), 20-21 (EMR), 25-27 (EUR), 32-33 (SEAR), 37-38 (WPR); without
+# cholesterol on the pages after each. Legend colours (page 13): green, yellow, orange, red, dark red.
+WHO14_PALETTE = np.array([(166, 206, 57), (255, 242, 0), (245, 130, 32), (237, 29, 36), (184, 41, 47)])
+WHO14_SHA256 = "fab12e4dfd72bc7af18f1f1f8b52033bcf06e22bf05f99ead99ad9375b6533e3"
+WHO14_PAGES = {  # region: (page with cholesterol, page without)
+    "afr_d": (8, 10), "afr_e": (9, 11), "amr_a": (13, 16), "amr_b": (14, 17), "amr_d": (15, 18),
+    "emr_b": (20, 22), "emr_d": (21, 23), "eur_a": (25, 28), "eur_b": (26, 29), "eur_c": (27, 30),
+    "sear_b": (32, 34), "sear_d": (33, 35), "wpr_a": (37, 39), "wpr_b": (38, 40)}
+
+
+def who14(pdf):
+    """{(region, diabetes, male, smoker, age, sbp, chol): band} for every cell of the 28 charts, and the worst colour
+    distance per page. Layout as in the AFRO booklet (see afro), one chart per page."""
+    import hashlib
+    assert hashlib.sha256(Path(pdf).read_bytes()).hexdigest() == WHO14_SHA256, "not the file used for the verification"
+    out, worst = {}, {}
+    for region, pages in WHO14_PAGES.items():
+        for page, ncol, chol in ((pages[0], 5, True), (pages[1], 1, False)):
+            g, worst[page] = _cells(page, (0.12, 0.17, 0.87, 0.93), ncol, 4, pdf=pdf, palette=WHO14_PALETTE)
+            assert g.shape == (32, 4 * ncol), (region, page, g.shape)
+            for i in range(8):
+                for j, (male, sm) in enumerate(((1, 0), (1, 1), (0, 0), (0, 1))):
+                    for r in range(4):
+                        for c in range(ncol):
+                            out[(region, int(i < 4), male, sm, AGES[i % 4], SBPS[r], 4 + c if chol else 0)] = \
+                                g[i * 4 + r, j * ncol + c]
+    return out, worst

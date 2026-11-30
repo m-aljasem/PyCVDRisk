@@ -2,7 +2,9 @@
 myocardial infarction or stroke, for the 14 WHO epidemiological subregions.
 
 The charts are tables, not equations: the guideline gives no formula, only the coloured cells
-(Annex 5: values tabulated from a simulated cohort). The function returns the band index:
+(Annex 5: values tabulated from a simulated cohort). The cells are those of WHO's charts for the 14
+subregions, read cell by cell (reference/who_ish/read_charts.py); WHO's pocket guidelines for the African
+and South-East Asia Regions agree with them in every cell. The function returns the band index:
 0 "<10%", 1 "10% to <20%", 2 "20% to <30%", 3 "30% to <40%", 4 ">=40%" (see BANDS),
 as float64 so that invalid rows are NaN.
 
@@ -28,9 +30,10 @@ from cvd_risk._inputs import as_bool, as_category, as_float, as_sex
 BANDS = ("<10%", "10% to <20%", "20% to <30%", "30% to <40%", ">=40%")
 REGIONS = ("afr_d", "afr_e", "amr_a", "amr_b", "amr_d", "emr_b", "emr_d",
            "eur_a", "eur_b", "eur_c", "sear_b", "sear_d", "wpr_a", "wpr_b")
-SOURCE = ("World Health Organization. Prevention of cardiovascular disease: guidelines for assessment "
-          "and management of cardiovascular risk. Geneva: WHO; 2007 (Annexes 3-5); cell values for the "
-          "12 subregions not printed there from whoishRisk 1.0 (Collins DRJ et al., GPL-3)")
+SOURCE = ("World Health Organization. WHO/ISH risk prediction charts for 14 WHO epidemiological sub-regions "
+          "(cell values); WHO. Prevention of cardiovascular disease: guidelines for assessment and management of "
+          "cardiovascular risk. Geneva: WHO; 2007 (Annex 5 and the cell-selection rule). The guideline's sample "
+          "chart for SEAR-D (Annex 3) differs in three cells; the regional charts are followed")
 
 
 @cache
