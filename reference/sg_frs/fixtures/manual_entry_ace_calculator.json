@@ -1,0 +1,356 @@
+{
+ "service": "ACE SG-FRS-2023 calculator (go.gov.sg/acg-sgfrs-2023)",
+ "url": "https://go.gov.sg/acg-sgfrs-2023",
+ "why_manual": "The developers' (ACE) calculator; the robots.txt of its host could not be read (AccessDenied) and its terms were not read, so it is not queried by script. It is the only executable reference found.",
+ "instructions": [
+  "Enter each patient exactly as given; leave every field not listed empty or at its default.",
+  "If the form requires a field that is not listed, enter the default it offers and write the field and value in `notes`.",
+  "Copy every result exactly as displayed, as a string with the shown decimals and unit (for example \"7.4%\").",
+  "Add one object per patient to `results`: {\"id\": 0, ...the fields in `record`..., \"notes\": \"\"}. Record warnings, refusals and out-of-range messages in `notes`; do not skip a patient.",
+  "Write the date, the calculator version or footer text shown, and the browser in `entered`.",
+  "Units: cholesterol mmol/L; SBP mmHg. Record the 10-year risk and, if shown, the points. Note in `notes` whether the page computes from the equation or from the point sheet."
+ ],
+ "record": [
+  "risk10_shown",
+  "points_shown"
+ ],
+ "entered": {
+  "date": "",
+  "version_shown": "",
+  "browser": "",
+  "by": ""
+ },
+ "patients": [
+  {
+   "id": 0,
+   "age": 20,
+   "sex": "male",
+   "ethnicity": "chinese",
+   "total_chol_mmol": 4.6,
+   "hdl_chol_mmol": 2.2,
+   "sbp": 134,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 1,
+   "age": 79,
+   "sex": "male",
+   "ethnicity": "malay",
+   "total_chol_mmol": 8.2,
+   "hdl_chol_mmol": 2.0,
+   "sbp": 149,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 2,
+   "age": 48,
+   "sex": "male",
+   "ethnicity": "indian",
+   "total_chol_mmol": 5.7,
+   "hdl_chol_mmol": 1.1,
+   "sbp": 161,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 3,
+   "age": 25,
+   "sex": "female",
+   "ethnicity": "chinese",
+   "total_chol_mmol": 3.8,
+   "hdl_chol_mmol": 2.2,
+   "sbp": 186,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 4,
+   "age": 29,
+   "sex": "female",
+   "ethnicity": "malay",
+   "total_chol_mmol": 6.5,
+   "hdl_chol_mmol": 2.2,
+   "sbp": 133,
+   "bp_treated": true,
+   "smoker": false
+  },
+  {
+   "id": 5,
+   "age": 33,
+   "sex": "female",
+   "ethnicity": "indian",
+   "total_chol_mmol": 8.1,
+   "hdl_chol_mmol": 1.3,
+   "sbp": 138,
+   "bp_treated": true,
+   "smoker": false
+  },
+  {
+   "id": 6,
+   "age": 37,
+   "sex": "male",
+   "ethnicity": "chinese",
+   "total_chol_mmol": 4.4,
+   "hdl_chol_mmol": 2.2,
+   "sbp": 143,
+   "bp_treated": true,
+   "smoker": true
+  },
+  {
+   "id": 7,
+   "age": 26,
+   "sex": "male",
+   "ethnicity": "malay",
+   "total_chol_mmol": 3.8,
+   "hdl_chol_mmol": 2.1,
+   "sbp": 131,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 8,
+   "age": 55,
+   "sex": "male",
+   "ethnicity": "indian",
+   "total_chol_mmol": 3.4,
+   "hdl_chol_mmol": 1.8,
+   "sbp": 131,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 9,
+   "age": 46,
+   "sex": "female",
+   "ethnicity": "chinese",
+   "total_chol_mmol": 3.2,
+   "hdl_chol_mmol": 2.2,
+   "sbp": 150,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 10,
+   "age": 35,
+   "sex": "female",
+   "ethnicity": "malay",
+   "total_chol_mmol": 7.0,
+   "hdl_chol_mmol": 0.7,
+   "sbp": 147,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 11,
+   "age": 61,
+   "sex": "female",
+   "ethnicity": "indian",
+   "total_chol_mmol": 4.0,
+   "hdl_chol_mmol": 1.4,
+   "sbp": 128,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 12,
+   "age": 23,
+   "sex": "male",
+   "ethnicity": "chinese",
+   "total_chol_mmol": 5.7,
+   "hdl_chol_mmol": 1.1,
+   "sbp": 165,
+   "bp_treated": true,
+   "smoker": false
+  },
+  {
+   "id": 13,
+   "age": 52,
+   "sex": "male",
+   "ethnicity": "malay",
+   "total_chol_mmol": 8.1,
+   "hdl_chol_mmol": 1.1,
+   "sbp": 164,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 14,
+   "age": 35,
+   "sex": "male",
+   "ethnicity": "indian",
+   "total_chol_mmol": 3.9,
+   "hdl_chol_mmol": 1.5,
+   "sbp": 115,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 15,
+   "age": 65,
+   "sex": "female",
+   "ethnicity": "chinese",
+   "total_chol_mmol": 8.2,
+   "hdl_chol_mmol": 1.4,
+   "sbp": 109,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 16,
+   "age": 34,
+   "sex": "female",
+   "ethnicity": "malay",
+   "total_chol_mmol": 3.8,
+   "hdl_chol_mmol": 2.1,
+   "sbp": 186,
+   "bp_treated": true,
+   "smoker": true
+  },
+  {
+   "id": 17,
+   "age": 55,
+   "sex": "female",
+   "ethnicity": "indian",
+   "total_chol_mmol": 6.8,
+   "hdl_chol_mmol": 1.3,
+   "sbp": 178,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 18,
+   "age": 45,
+   "sex": "male",
+   "ethnicity": "chinese",
+   "total_chol_mmol": 5.5,
+   "hdl_chol_mmol": 2.2,
+   "sbp": 124,
+   "bp_treated": true,
+   "smoker": false
+  },
+  {
+   "id": 19,
+   "age": 73,
+   "sex": "male",
+   "ethnicity": "malay",
+   "total_chol_mmol": 4.1,
+   "hdl_chol_mmol": 1.6,
+   "sbp": 126,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 20,
+   "age": 26,
+   "sex": "male",
+   "ethnicity": "indian",
+   "total_chol_mmol": 3.4,
+   "hdl_chol_mmol": 2.1,
+   "sbp": 146,
+   "bp_treated": true,
+   "smoker": true
+  },
+  {
+   "id": 21,
+   "age": 29,
+   "sex": "female",
+   "ethnicity": "chinese",
+   "total_chol_mmol": 4.2,
+   "hdl_chol_mmol": 1.0,
+   "sbp": 162,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 22,
+   "age": 31,
+   "sex": "female",
+   "ethnicity": "malay",
+   "total_chol_mmol": 3.6,
+   "hdl_chol_mmol": 2.2,
+   "sbp": 126,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 23,
+   "age": 50,
+   "sex": "female",
+   "ethnicity": "indian",
+   "total_chol_mmol": 3.7,
+   "hdl_chol_mmol": 2.0,
+   "sbp": 146,
+   "bp_treated": true,
+   "smoker": false
+  },
+  {
+   "id": 24,
+   "age": 39,
+   "sex": "male",
+   "ethnicity": "chinese",
+   "total_chol_mmol": 5.8,
+   "hdl_chol_mmol": 0.9,
+   "sbp": 103,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 25,
+   "age": 71,
+   "sex": "male",
+   "ethnicity": "malay",
+   "total_chol_mmol": 5.8,
+   "hdl_chol_mmol": 1.1,
+   "sbp": 146,
+   "bp_treated": false,
+   "smoker": true
+  },
+  {
+   "id": 26,
+   "age": 34,
+   "sex": "male",
+   "ethnicity": "indian",
+   "total_chol_mmol": 3.8,
+   "hdl_chol_mmol": 2.2,
+   "sbp": 121,
+   "bp_treated": false,
+   "smoker": false
+  },
+  {
+   "id": 27,
+   "age": 30,
+   "sex": "female",
+   "ethnicity": "chinese",
+   "total_chol_mmol": 7.1,
+   "hdl_chol_mmol": 2.0,
+   "sbp": 104,
+   "bp_treated": false,
+   "smoker": true
+  },
+  {
+   "id": 28,
+   "age": 51,
+   "sex": "female",
+   "ethnicity": "malay",
+   "total_chol_mmol": 4.2,
+   "hdl_chol_mmol": 0.7,
+   "sbp": 179,
+   "bp_treated": true,
+   "smoker": false
+  },
+  {
+   "id": 29,
+   "age": 56,
+   "sex": "female",
+   "ethnicity": "indian",
+   "total_chol_mmol": 6.5,
+   "hdl_chol_mmol": 1.5,
+   "sbp": 163,
+   "bp_treated": true,
+   "smoker": false
+  }
+ ],
+ "results": []
+}

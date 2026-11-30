@@ -53,6 +53,7 @@ Japanese scores vs the R package Jcvrisk: `python reference/jcvrisk/make_patient
 | CRUSADE bleeding | verified; every band of Table 4 at both edges | Subherwal 2009 (Table 4) | C | `crusade/REPORT.md` |
 | MESA CHD (with and without CAC) | verified; formula re-derived from Table 2; binary terms equal their printed hazard ratios; developers' calculator not yet entered | McClelland 2015 (Table 2) | C | `mesa/REPORT.md` |
 | China ASCVD flowchart (2023 lipid guideline) | verified; 21/21 chart cells at both column edges; direct criteria, lifetime step and secondary-prevention rule | Li 2023 (Figure 1) | C | `china_ascvd/REPORT.md` |
+| SG-FRS-2023 (equation and point sheets) | verified; Equation 2 re-derived from Table 2 for 576 profiles; point-sheet totals; ethnic hazard ratios of Tables A2 and A4 at 48/48 cells within rounding | Lim 2023 report (Table 2, Appendix A); ACE resource | C | `sg_frs/REPORT.md` |
 | Aus CVD Risk Calculator (AUS-PREDICT 2023; general and diabetes equations) | implemented, **not exported** (licence, owner action 20); developers' calculator code run unmodified: 6,000/6,000 displayed values (max rel diff 1.6e-7, its e = 2.718282); 16/16 Box 5 recalibration factors, centring values = Box 1/6 means | Heart Foundation calculator (cvdcheck.org.au, bundle archived); Paige 2025 (Med J Aust; Boxes 1, 5, 6) | A + C | `auscvd/REPORT.md` |
 
 ## Owner actions needed
