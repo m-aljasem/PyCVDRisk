@@ -1,0 +1,192 @@
+# Third-party implementations read and run (report: REPORT.md here). Nothing here is vendored: fetch.py downloads each artefact
+# into a new directory and checks it against `sha256`. GitHub archives are made on request and their bytes can
+# change; the commit is the pin, and fetch.py reports a changed archive instead of failing silently.
+# used: npm downloads in the month before the search (api.npmjs.org) or GitHub stars at the search.
+# run: false with `why` for code read but not run.
+- id: ascvdcalc
+  name: ascvdcalc
+  version: 1.0.5
+  registry: npm
+  url: https://registry.npmjs.org/ascvdcalc/-/ascvdcalc-1.0.5.tgz
+  repository: https://github.com/yevgenybulochnik/ascvdcalc
+  licence: MIT
+  sha256: 4a8851ee367e6c595a6fa99589fefe4e87d7b5ac54459e81a6b5f9416d8da8b8
+  language: JavaScript
+  used: "69 npm downloads a month"
+  scores: [pce]
+  run: true
+- id: precisa
+  name: "calculadoras-clinicas (Precisa Saúde)"
+  version: 1.2.1
+  registry: npm
+  url: https://registry.npmjs.org/@precisa-saude/calculadoras-clinicas/-/calculadoras-clinicas-1.2.1.tgz
+  repository: https://github.com/Precisa-Saude/calculadoras-clinicas
+  licence: Apache-2.0
+  sha256: ba379e9ba92c1f84cbb5cc77311678f82c49c796cba78dd2220d6f1b41c204c9
+  language: JavaScript
+  used: "903 npm downloads a month"
+  scores: [pce]
+  run: true
+- id: cerner
+  name: cerner/ascvd-risk-calculator
+  version: 44603b686378d53d361c33166e629a103fa70bc2
+  registry: GitHub
+  url: https://api.github.com/repos/cerner/ascvd-risk-calculator/tarball/44603b686378d53d361c33166e629a103fa70bc2
+  repository: https://github.com/cerner/ascvd-risk-calculator
+  licence: Apache-2.0
+  sha256: af916c16484ad37fb0b41764332cfdcd8cfe7def2eab27a9b4820a63b9b3ef13
+  language: JavaScript
+  used: "62 GitHub stars; a SMART on FHIR app for electronic health records"
+  scores: [pce]
+  run: true
+- id: medikquantis
+  name: laurapiro17/medikquantis
+  version: fde7c2d743835e59671edd21c358e1a47e2be425
+  registry: GitHub
+  url: https://api.github.com/repos/laurapiro17/medikquantis/tarball/fde7c2d743835e59671edd21c358e1a47e2be425
+  repository: https://github.com/laurapiro17/medikquantis
+  licence: MIT
+  sha256: 10a2bc4b1b5d9969268305fbd000f6a0dfea349820272b5a2c0ea2e64996a61c
+  language: TypeScript
+  used: "2 GitHub stars"
+  scores: [pce, score2, score2_op, cha2ds2_vasc, has_bled]
+  run: true
+  dependencies: "zod 3.23.8 (MIT, npm sha1 e37b957b5d52079769fb8097099b592f0ef4067d); run by Node.js type stripping"
+- id: qrisk3_2017_js
+  name: qrisk3-2017
+  version: 1.0.0
+  registry: npm
+  url: https://registry.npmjs.org/qrisk3-2017/-/qrisk3-2017-1.0.0.tgz
+  repository: https://github.com/rh389/clinrisk-js
+  licence: LGPL-3.0
+  sha256: 9f96f38b4010c5acb0f5af55465b53976e4340d3fb4be17001b24a9424f8cb28
+  language: JavaScript
+  used: "437 npm downloads a month"
+  scores: [qrisk3]
+  run: true
+- id: sisuwellness
+  name: sisuwellness-qrisk3
+  version: 1.0.2
+  registry: npm
+  url: https://registry.npmjs.org/sisuwellness-qrisk3/-/sisuwellness-qrisk3-1.0.2.tgz
+  repository: https://github.com/sisuhealthgroup/qrisk3
+  licence: LGPL-3.0
+  sha256: 4d8f244b002585ebc7833cc71cb286739f2cec661688dd1f02986d4d917f01b2
+  language: JavaScript
+  used: "393 npm downloads a month"
+  scores: [qrisk3]
+  run: true
+- id: qrisk2_2014_js
+  name: qrisk2-2014
+  version: 0.1.1
+  registry: npm
+  url: https://registry.npmjs.org/qrisk2-2014/-/qrisk2-2014-0.1.1.tgz
+  repository: https://github.com/BlackPearSw/qrisk2-2014
+  licence: LGPL-3.0-or-later
+  sha256: fed67f91876083a671943ff9d1e2c1b898d1b14a2fcfa3a9b5ab27b72d158877
+  language: JavaScript
+  used: "29 npm downloads a month"
+  scores: [qrisk2]
+  run: true
+- id: brandones_ascvd
+  name: ascvd
+  version: "0.5"
+  registry: PyPI
+  url: https://files.pythonhosted.org/packages/source/a/ascvd/ascvd-0.5.tar.gz
+  repository: https://github.com/brandones/ascvd
+  licence: "Apache-2.0 (GitHub repository; the sdist carries no licence file)"
+  sha256: 63d2b7eb7154db1de6b285c6944c067cfd285f4dea79d099a1e62368e15437d6
+  language: Python
+  used: "7 GitHub stars"
+  scores: [pce]
+  run: true
+- id: pyascvd
+  name: pyascvd
+  version: 0.1.0
+  registry: PyPI
+  url: https://files.pythonhosted.org/packages/source/p/pyascvd/pyascvd-0.1.0.tar.gz
+  wheel_url: https://files.pythonhosted.org/packages/99/a2/683eaeaadc84f8e806e80e12073412b7545db9a999ae6c6de726bdfbcf37/pyascvd-0.1.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+  wheel_sha256: 35356fdbf2a2590cdc26deab84fefc390bd4f895b811bee7328a31123d81fb29
+  repository: https://github.com/lhegstrom/PyASCVD
+  licence: MIT
+  sha256: 7ffe0167ab679e3747566e72e7c30ac4734edda6d2d90f18d206b149b78987d9
+  language: Python (Rust extension)
+  used: "PyPI; no usage figure read"
+  scores: [pce]
+  run: true
+- id: cvd_risk_scores
+  name: cvd-risk-scores
+  version: 1.0.2
+  registry: PyPI
+  url: https://files.pythonhosted.org/packages/source/c/cvd-risk-scores/cvd_risk_scores-1.0.2.tar.gz
+  repository: https://github.com/francescopisu/CVD-risk-scores
+  licence: MIT
+  sha256: 580383314f8021bdf0e57128b4cdaf026ebd91d39c7a98222d91ee36de1bd036
+  language: Python
+  used: "PyPI; no usage figure read"
+  scores: [framingham]
+  run: true
+  dependencies: "fails to import with pydantic 2 (which its requirement 'pydantic>=1.0.0,<10.0.0' allows); run with pydantic 1.10.21"
+- id: fonnesbeck_frs
+  name: fonnesbeck/framingham_risk
+  version: ae83f7aaf30575b1e6332659b19e91123fe05ea9
+  registry: GitHub
+  url: https://api.github.com/repos/fonnesbeck/framingham_risk/tarball/ae83f7aaf30575b1e6332659b19e91123fe05ea9
+  repository: https://github.com/fonnesbeck/framingham_risk
+  licence: MIT
+  sha256: 4156ef24147e9a7c94f91f39ce5cfe799638f528465e3f2607c1c0f3997a21b1
+  language: Python
+  used: "4 GitHub stars"
+  scores: [framingham]
+  run: true
+- id: prevent_is
+  name: InterconnectedSystems/prevent-calculator
+  version: 583178e26dbfe003936c82c4c31a85e4793825e7
+  registry: GitHub
+  url: https://api.github.com/repos/InterconnectedSystems/prevent-calculator/tarball/583178e26dbfe003936c82c4c31a85e4793825e7
+  repository: https://github.com/InterconnectedSystems/prevent-calculator
+  licence: MIT
+  sha256: 280bbad2a3f0dd757b42620eea7d44b3530e38ff42250598a7d8a8420feb89a4
+  language: Python
+  used: "GitHub; no stars"
+  scores: [prevent]
+  run: true
+- id: acribis
+  name: acribis-scores
+  version: 0.4.0
+  registry: PyPI
+  url: https://files.pythonhosted.org/packages/source/a/acribis-scores/acribis_scores-0.4.0.tar.gz
+  repository: https://github.com/IMI-HD/acribis_scores_python
+  licence: GPL-3.0
+  sha256: c9bbd322ed82b1a93851b843a7cbfc03040b0244890ee8e78b9807301ac8e5a3
+  language: Python
+  used: "1 GitHub star; the ACRIBiS consortium's package"
+  scores: [smart_reach]
+  run: true
+  note: "its CHA2DS2-VASc and HAS-BLED take the age bands as inputs (only the sum would be tested): not run; its SMART is the 2013 model, not SMART2"
+- id: acribis_r
+  name: IMI-HD/acribis_scores_r
+  version: 36e7095fc301f48c069a35c45deab0e6952a2507
+  registry: GitHub
+  url: https://api.github.com/repos/IMI-HD/acribis_scores_r/tarball/36e7095fc301f48c069a35c45deab0e6952a2507
+  repository: https://github.com/IMI-HD/acribis_scores_r
+  licence: GPL-3.0
+  sha256: 9e2667d8a84a7ead6fe36f6fdcfd54bd20dbdc1bbe9aac62881fe3239a660673
+  language: R
+  used: "2 GitHub stars"
+  scores: []
+  run: false
+  why: "of our scores only CHA2DS2-VASc and HAS-BLED, with the age bands as inputs; no SMART-REACH"
+- id: gracescore
+  name: konradpieszko/gracescore
+  version: 6e4734120a1278d7d9eb54d888247882846203c2
+  registry: GitHub
+  url: https://api.github.com/repos/konradpieszko/gracescore/tarball/6e4734120a1278d7d9eb54d888247882846203c2
+  repository: https://github.com/konradpieszko/gracescore
+  licence: GPL-3.0
+  sha256: 59038e82606c3033ba6f2f30560502413b03ae04c9128d2975aa447022a09ba3
+  language: Python
+  used: "3 GitHub stars; cited in a 2019 paper by its authors"
+  scores: []
+  run: false
+  why: "a translation of the point lookups of the UMass acs_risk2 web page (in-hospital, 6-month and 1-year death), not the GRACE 2.0 equations our package implements; a pulse of exactly 50/min returns no value (run once to check)"

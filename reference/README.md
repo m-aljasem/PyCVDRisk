@@ -58,6 +58,9 @@ Japanese scores vs the R package Jcvrisk: `python reference/jcvrisk/make_patient
 | Globorisk-LAC (lab, office) | verified; developers' R package, commit ea83370: 5,000 patients x 2 versions, max rel diff 3.4e-13; release 1.0.2: lab 5,000/5,000, office departs for women (fixed in ea83370); Table 3 terms and worked example | developers' R package; CC-LAC 2022 (Table 3) | A + C | `globorisk/REPORT_LAC.md` |
 | Aus CVD Risk Calculator (AUS-PREDICT 2023; general and diabetes equations) | implemented, **not exported** (licence, owner action 20); developers' calculator code run unmodified: 6,000/6,000 displayed values (max rel diff 1.6e-7, its e = 2.718282); 16/16 Box 5 recalibration factors, centring values = Box 1/6 means | Heart Foundation calculator (cvdcheck.org.au, bundle archived); Paige 2025 (Med J Aust; Boxes 1, 5, 6) | A + C | `auscvd/REPORT.md` |
 
+Other published implementations of these scores (npm, PyPI, GitHub), run unmodified on the same patients and
+compared with this package: `third_party/REPORT.md`.
+
 ## Owner actions needed
 
 1. **QRISK licence** — the papers do not print the full models, so
