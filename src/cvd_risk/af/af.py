@@ -16,6 +16,7 @@ SOURCE = {
                   "Eur Heart J 2024;45:3314-414, doi:10.1093/eurheartj/ehae176 (CHA2DS2-VASc without the sex category)",
     "has_bled": "Pisters R et al. Chest 2010;138:1093-100, Table 2 and Methods",
     "atria_bleeding": "Fang MC et al. J Am Coll Cardiol 2011;58:395-401, Table 3 and Methods",
+    "atria_stroke": "Singer DE et al. J Am Heart Assoc 2013;2:e000250, Table 3",
 }
 
 
@@ -66,3 +67,17 @@ def atria_bleeding(age, anemia, severe_renal, prior_hemorrhage, hypertension) ->
     a = _age(age)
     return (3 * as_bool(anemia) + 3 * as_bool(severe_renal) + np.where(np.isnan(a), np.nan, 2.0 * (a >= 75))
             + as_bool(prior_hemorrhage) + as_bool(hypertension))
+
+
+def atria_stroke(age, sex, prior_stroke, diabetes, heart_failure, hypertension, proteinuria,
+                 egfr_lt45_or_esrd) -> np.ndarray:
+    """ATRIA stroke score, 0-12 without and 7-15 with a prior stroke (Singer 2013, Table 3). Age points
+    without / with prior stroke: <65 0/8, 65-74 3/7, 75-84 5/7, >=85 6/9; 1 point each for female sex,
+    diabetes, CHF, hypertension, proteinuria, and eGFR < 45 mL/min/1.73 m2 or end-stage renal disease.
+    The printed bands are in whole years; a fractional age is placed by [65, 75), [75, 85)."""
+    a, s, ps = _age(age), as_sex(sex), as_bool(prior_stroke)
+    band = np.select([np.isnan(a), a >= 85, a >= 75, a >= 65], [-1, 3, 2, 1], 0)
+    without, with_ = np.array([0.0, 3, 5, 6]), np.array([8.0, 7, 7, 9])
+    age_pts = np.where(band < 0, np.nan, np.where(ps == 1, with_[band.clip(0)], without[band.clip(0)]))
+    return (age_pts + np.where(np.isnan(ps), np.nan, 0) + np.where(s >= 0, s == 0, np.nan) + as_bool(diabetes)
+            + as_bool(heart_failure) + as_bool(hypertension) + as_bool(proteinuria) + as_bool(egfr_lt45_or_esrd))
