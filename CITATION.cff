@@ -3,23 +3,21 @@ message: "If you use this software, please cite it as below."
 authors:
   - given-names: Mohamad
     family-names: AlJasem
-title: "CVD Risk Calculator: Production-grade cardiovascular risk assessment in Python"
-version: 0.1.0
-date-released: 2024-01-01
+    orcid: "https://orcid.org/0000-0003-1116-1769"
+title: "cvd-risk: cardiovascular risk scores re-implemented from their primary sources"
+version: 2.1.0
 repository-code: "https://github.com/m-aljasem/PyCVDRisk"
 url: "https://pycvdrisk.aljasem.eu.org"
 license: MIT
 keywords:
   - cardiovascular disease
-  - risk assessment
-  - clinical decision support
-  - epidemiology
+  - risk prediction
+  - verification
   - SCORE2
-  - Framingham
-  - ASCVD
+  - PREVENT
   - QRISK3
 preferred-citation:
-  title: "CVD Risk Calculator: Production-grade cardiovascular risk assessment in Python"
+  title: "cvd-risk: cardiovascular risk scores re-implemented from their primary sources"
   type: software
   authors:
     - given-names: Mohamad

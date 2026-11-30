@@ -19,7 +19,7 @@
 
 ## 🫀 What is PyCVDRisk?
 
-**PyCVDRisk** (`cvd-risk` on PyPI) is a Python library of **40 published cardiovascular risk scores** from the
+**PyCVDRisk** (`cvd-risk` on PyPI) is a Python library of **49 published cardiovascular risk scores** from the
 Americas, Europe, the Middle East, Africa and the Asia-Pacific region: SCORE2, PREVENT, the Pooled Cohort
 Equations, QRISK3, Framingham, the WHO charts, PREDICT, China-PAR, the Japanese scores and many more, under
 **one fast, vectorised API**.
@@ -30,7 +30,7 @@ number can be traced and checked:
 
 - 📖 **Implemented from the source.** Every coefficient, baseline survival and point table comes from the
   original publication, its supplement or the developers' own code, and the code cites where it came from.
-- ✅ **Verified against the developers.** 29 of the 40 scores are checked against the developers' own code,
+- ✅ **Verified against the developers.** 31 of the 49 scores are checked against the developers' own code,
   calculator or charts, most of them patient by patient on thousands of synthetic patients.
 - 🔍 **Transparent.** Each score ships a verification report recording what was compared, the agreement reached
   and every discrepancy found, including errors in the publications, the official calculators and other packages.
@@ -139,6 +139,11 @@ example, and each report records exactly what was compared.
 | **Globorisk** | Global, 182 countries | 2015-2017 | `globorisk` | ✅ A ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/globorisk/REPORT.md)) |
 | **WHO 2019** | Global, 21 regions / 190 countries | 2019 | `who2019` | ✅ A + B ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/who2019/REPORT.md)) |
 | **WHO/ISH** | Global, 14 WHO subregions | 2007 | `who_ish` | ✅ A + B ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/who_ish/REPORT.md)) |
+| **Revised PCE** | United States | 2018 | `pce_revised` | ✅ A + C ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/pce_revised/REPORT.md)) |
+| **Globorisk-LAC** | Latin America and the Caribbean, 31 countries | 2022 | `globorisk(..., lac=True)` | ✅ A + C ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/globorisk/REPORT_LAC.md)) |
+| **MESA CHD** (with and without coronary calcium) | United States (multi-ethnic) | 2015 | `mesa_chd` | 📄 C ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/mesa/REPORT.md)) |
+| **China ASCVD flowchart** | China | 2023 | `china_ascvd_flowchart` | 📄 C ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/china_ascvd/REPORT.md)) |
+| **SG-FRS-2023** | Singapore | 2023 | `sg_frs_2023`, `sg_frs_2023_points` | 📄 C ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/sg_frs/REPORT.md)) |
 
 #### Diabetes, kidney disease and established vascular disease
 
@@ -155,9 +160,12 @@ example, and each report records exactly what was compared.
 
 | Score | Region | Year | Function | Evidence |
 |---|---|---|---|---|
-| **CHA2DS2-VASc** | Europe | 2010 | `cha2ds2_vasc` | 🔁 C (every input) + B ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/af/REPORT.md)) |
+| **CHA2DS2-VASc** (and CHA2DS2-VA, 2024) | Europe | 2010 | `cha2ds2_vasc`, `cha2ds2_va` | 🔁 C (every input) + B ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/af/REPORT.md)) |
 | **CHADS2** | United States | 2001 | `chads2` | 🔁 C (every input) + B ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/af/REPORT.md)) |
 | **HAS-BLED** | Europe | 2010 | `has_bled` | 🔁 C (every input) + B ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/af/REPORT.md)) |
+| **ATRIA stroke** | United States (California) | 2013 | `atria_stroke` | 📄 C ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/atria/REPORT.md)) |
+| **ATRIA bleeding** | United States (California) | 2011 | `atria_bleeding` | 📄 C (every input) ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/atria/REPORT.md)) |
+| **ORBIT** bleeding | United States | 2015 | `orbit` | 📄 C (every input) ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/orbit/REPORT.md)) |
 
 #### Acute chest pain and coronary syndromes
 
@@ -168,10 +176,12 @@ example, and each report records exactly what was compared.
 | **GRACE** 6-month and in-hospital | International, 14 countries | 2003-2004 | `grace_6month`, `grace_hospital` | ✅ A (6-month) + C ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/grace/REPORT.md)) |
 | **HEART** | Netherlands | 2008 | `heart` | 🔁 C (every input) + B ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/heart/REPORT.md)) |
 | **EDACS** | Australia & New Zealand | 2014 | `edacs` | 🔁 C (every input) + B ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/edacs/REPORT.md)) |
+| **CRUSADE** bleeding | United States | 2009 | `crusade` | 📄 C ([report](https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/crusade/REPORT.md)) |
 
-**In numbers:** 29 scores have level-A evidence (Reynolds for men only), 7 more rest on an independent package,
-and 4 on their papers alone. For pure point scores with no developer software (CHADS2, CHA2DS2-VASc,
-HAS-BLED, HEART, EDACS), every possible input combination is checked against the paper's table.
+**In numbers:** 31 scores have level-A evidence (Reynolds for men only), 7 more rest on an independent package,
+and 11 on their papers alone. For pure point scores with no developer software (CHADS2, CHA2DS2-VASc,
+CHA2DS2-VA, HAS-BLED, ATRIA bleeding, ORBIT, HEART, EDACS), every possible input combination is checked against
+the paper's table.
 
 ## 🔬 How each score is verified
 
