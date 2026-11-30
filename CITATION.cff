@@ -5,7 +5,7 @@ authors:
     family-names: AlJasem
     orcid: "https://orcid.org/0000-0003-1116-1769"
 title: "cvd-risk: cardiovascular risk scores re-implemented from their primary sources"
-version: 2.1.1
+version: 2.1.2
 repository-code: "https://github.com/m-aljasem/PyCVDRisk"
 url: "https://pycvdrisk.aljasem.eu.org"
 license: MIT
