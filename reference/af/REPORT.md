@@ -102,3 +102,25 @@ Developer artefacts: the three scores were published only as point tables; no de
 official ESC/EHRA calculator was found, so level A does not apply.
 The package returns scores, not event rates, so the papers' per-score rate tables have nothing to
 be compared with. (cliot's printed annual rates are not Lip 2010's; we do not use them.)
+
+## 4. CHA2DS2-VA (2024 ESC guideline)
+
+The 2024 ESC/EACTS atrial fibrillation guideline (Van Gelder et al., Eur Heart J 2024;45:3314-414,
+doi:10.1093/eurheartj/ehae176) recommends CHA2DS2-VA in place of CHA2DS2-VASc when no locally validated
+tool is available: CHA2DS2-VASc without the sex category. The guideline is not open access; the definition
+was read from the guideline authors' review (Europace 2024;26:euae298, doi:10.1093/europace/euae298,
+accepted manuscript at openaccess.sgul.ac.uk/id/eprint/117055, sha256
+d943639beecfe0dac1f97aeee1cf414b73f088f980b8c7a88c3885e5843306ab, not stored): "congestive heart failure
+(one point), hypertension (one point), age >= 75 years (two points), diabetes mellitus (one point), prior
+stroke/transient ischaemic attack/arterial thromboembolism (two points), vascular disease (one point), and
+age 65-74 years (one point)". `cvd_risk.cha2ds2_va` is a variant of `cha2ds2_vasc`, not a separate model.
+
+Every combination of the five items at ages 40, 64, 64.9, 65, 65.1, 74, 74.9, 75, 75.1, 90: 320/320 equal the
+definition above; 320/320 equal CHA2DS2-VASc minus its sex point, for both sexes. Score range 0-8.
+
+**Level B through an identity.** CHA2DS2-VA is CHA2DS2-VASc with the sex category removed, so for
+every input it equals CHA2DS2-VASc scored as male. The 320 male rows of the 640 CHA2DS2-VASc combinations
+of section 3 are exactly the 320 CHA2DS2-VA inputs above, and cliot and MedCalc-Bench, run unmodified on
+them, give CHA2DS2-VA: cliot 320/320 and MedCalc-Bench 320/320 equal
+`cha2ds2_va` (`test_cha2ds2_va_equals_independent_implementations_with_sex_male`). No developer
+implementation exists (level A does not apply).

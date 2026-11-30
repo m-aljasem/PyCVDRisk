@@ -12,6 +12,8 @@ from cvd_risk._inputs import as_bool, as_float, as_sex
 SOURCE = {
     "chads2": "Gage BF et al. JAMA 2001;285:2864-70, Methods and Table 2 footnote",
     "cha2ds2_vasc": "Lip GYH et al. Chest 2010;137:263-72, Table 2",
+    "cha2ds2_va": "Van Gelder IC et al. 2024 ESC Guidelines for the management of atrial fibrillation. "
+                  "Eur Heart J 2024;45:3314-414, doi:10.1093/eurheartj/ehae176 (CHA2DS2-VASc without the sex category)",
     "has_bled": "Pisters R et al. Chest 2010;138:1093-100, Table 2 and Methods",
 }
 
@@ -36,6 +38,13 @@ def cha2ds2_vasc(age, sex, heart_failure, hypertension, diabetes, stroke_tia_te,
     age_pts = np.select([np.isnan(a), a >= 75, a >= 65], [np.nan, 2.0, 1.0], 0.0)
     return (as_bool(heart_failure) + as_bool(hypertension) + age_pts + as_bool(diabetes)
             + 2 * as_bool(stroke_tia_te) + as_bool(vascular_disease) + np.where(sx >= 0, sx == 0, np.nan))
+
+
+def cha2ds2_va(age, heart_failure, hypertension, diabetes, stroke_tia_te, vascular_disease) -> np.ndarray:
+    """CHA2DS2-VA, 0-8 (2024 ESC AF guideline): CHA2DS2-VASc without the sex category. CHF 1,
+    hypertension 1, age >= 75 2, diabetes 1, stroke/TIA/arterial thromboembolism 2, vascular disease 1,
+    age 65-74 1."""
+    return cha2ds2_vasc(age, "male", heart_failure, hypertension, diabetes, stroke_tia_te, vascular_disease)
 
 
 def has_bled(age, hypertension, abnormal_renal, abnormal_liver, stroke, bleeding, labile_inr,
