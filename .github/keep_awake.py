@@ -6,7 +6,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 URL = "https://pycvdrisk.streamlit.app/"
-APP_TEXT = re.compile("PyCVDRisk", re.I)  # shown by the app itself (inside Streamlit Cloud's iframe)
+APP_TEXT = re.compile("Primary prevention")  # the app's first tab (inside Streamlit Cloud's iframe)
 
 
 def app_loaded(page):
