@@ -1,4 +1,4 @@
-"""Atrial fibrillation point scores: CHADS2 and CHA2DS2-VASc (stroke), HAS-BLED and ATRIA (major bleeding).
+"""Atrial fibrillation point scores: CHADS2 and CHA2DS2-VASc (stroke), HAS-BLED, ATRIA and ORBIT (major bleeding).
 
 Inputs are 0/1 flags (plus age in years); a row with an invalid flag or age is NaN.
 """
@@ -17,6 +17,7 @@ SOURCE = {
     "has_bled": "Pisters R et al. Chest 2010;138:1093-100, Table 2 and Methods",
     "atria_bleeding": "Fang MC et al. J Am Coll Cardiol 2011;58:395-401, Table 3 and Methods",
     "atria_stroke": "Singer DE et al. J Am Heart Assoc 2013;2:e000250, Table 3",
+    "orbit": "O'Brien EC et al. Eur Heart J 2015;36:3258-64, Results and Table 2 footnote",
 }
 
 
@@ -81,3 +82,14 @@ def atria_stroke(age, sex, prior_stroke, diabetes, heart_failure, hypertension, 
     age_pts = np.where(band < 0, np.nan, np.where(ps == 1, with_[band.clip(0)], without[band.clip(0)]))
     return (age_pts + np.where(np.isnan(ps), np.nan, 0) + np.where(s >= 0, s == 0, np.nan) + as_bool(diabetes)
             + as_bool(heart_failure) + as_bool(hypertension) + as_bool(proteinuria) + as_bool(egfr_lt45_or_esrd))
+
+
+def orbit(age, reduced_hemoglobin, bleeding_history, egfr_lt60, antiplatelet) -> np.ndarray:
+    """ORBIT bleeding score, 0-7 (O'Brien 2015, Table 2 footnote): older age 1 ("75 years or older" in the
+    Results; "older than 74" in the footnote), reduced haemoglobin (< 13 g/dL men, < 12 g/dL women; printed as
+    mg/dL), haematocrit (< 40% men, < 36% women) or history of anaemia 2, bleeding history (gastrointestinal,
+    intracranial or haemorrhagic stroke) 2, eGFR < 60 mL/min/1.73 m2 1, treatment with an antiplatelet agent 1.
+    A fractional age counts from 75."""
+    a = _age(age)
+    return (np.where(np.isnan(a), np.nan, 1.0 * (a >= 75)) + 2 * as_bool(reduced_hemoglobin)
+            + 2 * as_bool(bleeding_history) + as_bool(egfr_lt60) + as_bool(antiplatelet))

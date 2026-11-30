@@ -49,6 +49,7 @@ Japanese scores vs the R package Jcvrisk: `python reference/jcvrisk/make_patient
 | GRACE 2.0 (1- and 3-year death, death or MI; full and substituted) | verified; developers' calculator code (acs_risk2, archived) run unmodified: 24,572/24,572 displayed values (6,143 dropdown combinations x 4 outcomes), its 836 lookup values reproduced, its grace.js to 1e-15 and its 4 worked examples; 24/24 hazard ratios of Fox 2014 Table 2 | developers' GRACE 2.0 calculator; Fox 2014 (Table 2) | A + C | `grace2/REPORT.md` |
 | ATRIA bleeding | verified; 32/32 combinations against Table 3's points; range 0-10 | Fang 2011 (Table 3) | C | `atria/REPORT.md` |
 | ATRIA stroke | verified; age points at every band edge, with and without prior stroke; ranges 0-12 and 7-15 over 2,560 combinations | Singer 2013 (Table 3) | C | `atria/REPORT.md` |
+| ORBIT bleeding | verified; 32/32 combinations against Table 2's footnote; totals 0-7 | O'Brien 2015 (Tables 2-4) | C | `orbit/REPORT.md` |
 | Aus CVD Risk Calculator (AUS-PREDICT 2023; general and diabetes equations) | implemented, **not exported** (licence, owner action 20); developers' calculator code run unmodified: 6,000/6,000 displayed values (max rel diff 1.6e-7, its e = 2.718282); 16/16 Box 5 recalibration factors, centring values = Box 1/6 means | Heart Foundation calculator (cvdcheck.org.au, bundle archived); Paige 2025 (Med J Aust; Boxes 1, 5, 6) | A + C | `auscvd/REPORT.md` |
 
 ## Owner actions needed
